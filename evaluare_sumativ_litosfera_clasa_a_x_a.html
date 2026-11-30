@@ -1,0 +1,2266 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evaluare Sumativă — Litosfera (Clasa 10-a B)</title>
+  <style>
+    /* =========================================================================
+       STILURI GLOBALE ȘI VARIABILE DE DESIGN (CSS PUR, FĂRĂ BIBLIOTECI EXTERNE)
+       ========================================================================= */
+    :root {
+      --primary: #1e3a5f;
+      --primary-hover: #142945;
+      --primary-light: #e8eef5;
+      --bg-page: #f2f5f9;
+      --bg-card: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #5b6676;
+      --border: #d4dce6;
+      --border-focus: #1e3a5f;
+      --status-green: #16a34a;
+      --status-amber: #d97706;
+      --status-red: #dc2626;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Blocare selecție text pe enunțuri în timpul evaluării */
+    body.exam-active {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body.exam-active input,
+    body.exam-active textarea,
+    body.exam-active select {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    /* =========================================================================
+       BANDĂ SUPERIOARĂ DE STATUS (6px) ȘI ANTET DE TEST
+       ========================================================================= */
+    #top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      display: none;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    #status-strip {
+      height: 6px;
+      width: 100%;
+      background-color: var(--status-green);
+      transition: background-color 0.25s ease;
+    }
+
+    #status-strip.status-amber {
+      background-color: var(--status-amber);
+    }
+
+    #status-strip.status-red {
+      background-color: var(--status-red);
+    }
+
+    .top-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    .student-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .top-metrics {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill-timer {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill-timer.low {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .pill-ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .pill-warn {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .pill-danger {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* =========================================================================
+       FILIGRAN DIAGONAL DINAMIC (SVG REPETAT, POINTER-EVENTS: NONE)
+       ========================================================================= */
+    #watermark-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      pointer-events: none;
+      display: none;
+      background-repeat: repeat;
+    }
+
+    /* =========================================================================
+       CONTAINER PRINCIPAL ȘI CARDURI
+       ========================================================================= */
+    .app-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    body.exam-active .app-wrap {
+      padding-top: 84px;
+      padding-bottom: 32px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 860px;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      border: 1px solid #e2e8f0;
+      padding: 32px 36px;
+      position: relative;
+      z-index: 10;
+      transition: filter 0.25s ease;
+    }
+
+    .card.blurred {
+      filter: blur(12px);
+      pointer-events: none;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    /* =========================================================================
+       TIPOGRAFIE ȘI ELEMENTE DE FORMULAR
+       ========================================================================= */
+    .badge-top {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    h2 {
+      font-size: 1.24rem;
+      color: var(--primary);
+      line-height: 1.3;
+    }
+
+    .meta-subtitle {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 20px;
+    }
+
+    .rules-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      margin-bottom: 22px;
+    }
+
+    .rules-box h3 {
+      font-size: 0.94rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .rules-box ul {
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    .rules-box li {
+      margin-bottom: 5px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .hint-small {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.14);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 86px;
+    }
+
+    .alert-error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 0.89rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    /* =========================================================================
+       BUTOANE
+       ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--status-green);
+      color: #ffffff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #15803d;
+    }
+
+    .btn-danger {
+      background: var(--status-red);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #b91c1c;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #cbd5e1;
+    }
+
+    .actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    /* =========================================================================
+       STILURI ITEMI (SLIDE-URI 1–7)
+       ========================================================================= */
+    .item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .item-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .item-tag {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .item-pts {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .item-prompt {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    /* Item 2: Adevărat / Fals */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 15px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+    }
+
+    .tf-text {
+      font-size: 0.93rem;
+      flex: 1;
+    }
+
+    .tf-btns {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tf-opt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 38px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tf-opt input {
+      display: none;
+    }
+
+    .tf-opt.sel-A {
+      background: var(--status-green);
+      border-color: var(--status-green);
+      color: #ffffff;
+    }
+
+    .tf-opt.sel-F {
+      background: var(--status-red);
+      border-color: var(--status-red);
+      color: #ffffff;
+    }
+
+    /* Item 3: Tabel */
+    .exam-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+    }
+
+    .exam-table th,
+    .exam-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .exam-table th {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .prefilled {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Item 4: Clasificare roci */
+    .rock-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .rock-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .rock-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .rock-btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .rock-choice {
+      padding: 9px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .rock-choice.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Item 5: Problemă */
+    .problem-card {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      margin-bottom: 18px;
+      color: #1e3a5f;
+      font-size: 0.96rem;
+    }
+
+    /* Item 6 & 7: Subcarduri */
+    .sub-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .sub-box-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    /* =========================================================================
+       MODALE INTERNE (AVERTISMENT + CONFIRMARE CÂMPURI GOALE) ȘI TOAST
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #warning-modal {
+      background: rgba(153, 27, 27, 0.93);
+    }
+
+    #confirm-modal {
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    .modal-card {
+      background: #ffffff;
+      max-width: 480px;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-card h2 {
+      margin-bottom: 10px;
+    }
+
+    .modal-card p {
+      font-size: 0.94rem;
+      color: #334155;
+      margin-bottom: 18px;
+    }
+
+    .countdown-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 1200;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.87rem;
+      font-weight: 500;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+       ECRAN FINAL & SPINNER
+       ========================================================================= */
+    .spinner-wrap {
+      text-align: center;
+      padding: 36px 10px;
+    }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid #e2e8f0;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      animation: spin 0.85s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .final-banner {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+    }
+
+    .final-banner.ok {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #14532d;
+    }
+
+    .final-banner.cancelled {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .final-banner.net-err {
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #78350f;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .score-tile {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .score-tile .big {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .score-tile .lbl {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .final-note {
+      font-size: 0.92rem;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    /* =========================================================================
+       RESPONSIVE
+       ========================================================================= */
+    @media (max-width: 720px) {
+      .card {
+        padding: 22px 16px;
+      }
+      .form-grid,
+      .rock-list,
+      .score-grid {
+        grid-template-columns: 1fr;
+      }
+      .tf-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .actions-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARĂ SUPERIOARĂ FIXĂ -->
+  <header id="top-bar">
+    <div id="status-strip"></div>
+    <div class="top-bar-inner">
+      <div class="student-info">
+        <span id="tb-name">—</span>
+        <span class="pill" id="tb-class">10-a B</span>
+      </div>
+      <div class="top-metrics">
+        <span class="pill" id="tb-progress">Item 1 din 7</span>
+        <span class="pill pill-timer" id="tb-timer">⏱ 45:00</span>
+        <span class="pill pill-ok" id="tb-abateri">Abateri: 0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- FILIGRAN DIAGONAL -->
+  <div id="watermark-overlay" aria-hidden="true"></div>
+
+  <!-- MODAL AVERTISMENT LA PĂRĂSIREA FERESTREI -->
+  <div id="warning-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="font-size: 2.3rem; margin-bottom: 8px;">⚠️</div>
+      <h2 style="color: #b91c1c;">Avertisment 1/1!</h2>
+      <p>
+        Ai părăsit fereastra testului. Aceasta a fost raportată profesorului.
+        <strong>La următoarea ieșire testul va fi anulat automat.</strong>
+      </p>
+      <div class="countdown-badge" id="warn-countdown">5</div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger" id="btn-return-fullscreen" disabled>
+          Revino în test (Tot ecranul)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL INTERN DE CONFIRMARE PENTRU CÂMPURI NECOMPLETATE (FĂRĂ window.confirm) -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Atenție — câmpuri necompletate</h2>
+      <p id="confirm-modal-text">
+        Există câmpuri necompletate pe acest slide. Nu vei mai putea reveni la acest item după ce treci mai departe. Dorești să continui?
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="btn-confirm-cancel">Rămân să completez</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-proceed">Continuă oricum →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast"></div>
+
+  <!-- CONTAINER PRINCIPAL -->
+  <main class="app-wrap">
+    <div class="card" id="exam-card">
+
+      <!-- ===================================================================
+           ECRAN 1: AUTENTIFICARE
+           =================================================================== -->
+      <section id="screen-start" class="screen active">
+        <span class="badge-top">Geografie • Clasa 10-a B • Profesor: Sergentu Adrian</span>
+        <h1>Evaluare Sumativă — Litosfera (Clasa 10-a B)</h1>
+        <p class="meta-subtitle">
+          Punctaj maxim: <strong>34 puncte</strong> (7 itemi: 13 puncte corectare automată + 21 puncte verificare manuală). Timp de lucru: <strong>45 minute</strong>.
+        </p>
+
+        <div class="rules-box">
+          <h3>Regulile evaluării electronice</h3>
+          <ul>
+            <li>Testul afișează <strong>un singur item pe ecran</strong>, în modul ecran complet (Fullscreen).</li>
+            <li>Navigarea este <strong>într-un singur sens</strong>: după trecerea la itemul următor nu se mai poate reveni.</li>
+            <li>Copierea, lipirea (<code>Ctrl+C</code> / <code>Ctrl+V</code>), click dreapta și selecția enunțurilor sunt dezactivate.</li>
+            <li>La <strong>prima părăsire</strong> a ferestrei primești un avertisment de 5 secunde; la <strong>a doua ieșire</strong> testul este <strong>anulat automat</strong> și trimis profesorului.</li>
+            <li>Fiecare elev are dreptul la <strong>o singură intrare</strong>, verificată direct pe server.</li>
+          </ul>
+        </div>
+
+        <div id="start-error" class="alert-error"></div>
+
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="sel-elev">Nume, Prenume (conform catalogului clasei 10-a B)</label>
+            <select id="sel-elev">
+              <option value="">— Selectează numele tău din catalog —</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inp-pin">Cod PIN individual (4 cifre)</label>
+            <input type="password" id="inp-pin" maxlength="4" inputmode="numeric" placeholder="Introdu PIN-ul tău" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label for="inp-parola">Parola testului</label>
+            <input type="password" id="inp-parola" placeholder="Comunicată de profesor" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="actions-row" style="justify-content: flex-end; border-top: none; padding-top: 4px;">
+          <button type="button" class="btn btn-primary" id="btn-start">
+            Începe evaluarea →
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           ECRAN 2: SLIDE-URILE TESTULUI
+           =================================================================== -->
+      <section id="screen-exam" class="screen">
+        <div id="slide-mount"></div>
+
+        <div class="actions-row">
+          <span style="font-size: 0.84rem; color: var(--text-muted);">
+            Navigare într-un singur sens — verifică răspunsurile înainte de continuare.
+          </span>
+          <button type="button" class="btn btn-primary" id="btn-next">
+            Itemul următor →
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           ECRAN 3: TRIMITERE & REZULTAT FINAL
+           =================================================================== -->
+      <section id="screen-final" class="screen">
+        <div id="final-loading" class="spinner-wrap">
+          <div class="spinner"></div>
+          <h2>Se trimite lucrarea în Google Sheets...</h2>
+          <p class="meta-subtitle" style="margin-top: 6px;">Te rugăm să nu închizi fereastra până la confirmare.</p>
+        </div>
+
+        <div id="final-result" style="display: none;">
+          <div id="final-banner" class="final-banner ok">
+            <h2 id="final-title" style="margin-bottom: 4px;">Lucrarea a fost trimisă cu succes!</h2>
+            <p id="final-subtitle" style="font-size: 0.92rem;"></p>
+          </div>
+
+          <div class="score-grid">
+            <div class="score-tile">
+              <div class="big" id="res-auto">0 / 13 p</div>
+              <div class="lbl">Punctaj automat (I2, I4, I5)</div>
+            </div>
+            <div class="score-tile">
+              <div class="big" id="res-status">Trimis</div>
+              <div class="lbl">Status lucrare</div>
+            </div>
+            <div class="score-tile">
+              <div class="big" id="res-abateri">0</div>
+              <div class="lbl">Abateri înregistrate</div>
+            </div>
+          </div>
+
+          <div class="final-note" id="res-note">
+            Itemii deschiși (<strong>I1, I3, I6 și I7 — 21 puncte</strong>) au fost transmiși profesorului pentru verificare manuală. Nota finală va fi calculată după evaluarea completă a lucrării.
+          </div>
+
+          <div id="final-error-actions" class="actions-row" style="display: none; justify-content: flex-start; flex-wrap: wrap;">
+            <button type="button" class="btn btn-primary" id="btn-retry-send">
+              ↻ Reîncearcă trimiterea către Google Sheets
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-download-backup">
+              ⬇ Descarcă copia de rezervă (.txt)
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    /* =========================================================================
+       1. CONFIGURAȚIE EXACTĂ ȘI CATALOGUL CLASEI 10-a B
+       ========================================================================= */
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwlvZ2f4F3ZdGkw6ftkEzw5o5hLbSaVFOrX9FMa5Svgy_p4BOVxS6mIRB0z8TyhX7qAXQ/exec";
+    const PAROLA_TEST = "LITO2026";
+    const CLASA = "10-a B";
+    const DURATA_MINUTE = 45;
+
+    const CATALOG = [
+      { nume: "ARAMĂ ANTONELA", pin: "1042" },
+      { nume: "ARUSOI ANDREIA", pin: "1185" },
+      { nume: "BEREZOVSCHI ALEXANDRA", pin: "1263" },
+      { nume: "BÎLBA MARINA", pin: "1394" },
+      { nume: "BULIGA DANIEL", pin: "1472" },
+      { nume: "CATANA NICOLAE", pin: "1538" },
+      { nume: "CĂPĂȚÎNĂ MARINELA", pin: "1629" },
+      { nume: "CIOBAN GABRIELA", pin: "1754" },
+      { nume: "CIOBANU ALEXANDRA", pin: "1841" },
+      { nume: "COTELEA TATIANA", pin: "1967" },
+      { nume: "CRISTOV DUMITRU", pin: "2053" },
+      { nume: "DANIELEAN GABRIELA", pin: "2189" },
+      { nume: "DONIA SABIN", pin: "2274" },
+      { nume: "DONIS ALINA", pin: "2361" },
+      { nume: "DUMINICA GABRIELA", pin: "2495" },
+      { nume: "GHERGHELAȘ VADIM", pin: "2582" },
+      { nume: "GHERGHELAȘ VLAD", pin: "2647" },
+      { nume: "GROSU ARTUR", pin: "2736" },
+      { nume: "GUGLEA SEBASTIAN-MARIAN", pin: "2819" },
+      { nume: "IAVORSCHI MIRELA", pin: "2954" },
+      { nume: "JELIHOVSCHI IUSTINA", pin: "3048" },
+      { nume: "LUȚENCO DARIA", pin: "3175" },
+      { nume: "MATEI LEONARDA", pin: "3269" },
+      { nume: "MAXIMENCO CEZAR", pin: "3384" },
+      { nume: "NICOLAEV MAXIM", pin: "3491" },
+      { nume: "PERCIUN LUCIAN-SAVELIE", pin: "3562" },
+      { nume: "RAILEAN IRINA", pin: "3678" },
+      { nume: "RE DAVIDE", pin: "3745" },
+      { nume: "SÎNIȚA MIROLINA", pin: "3826" },
+      { nume: "STRIȘCĂ DANIEL", pin: "3914" },
+      { nume: "STROGOTEANU GABRIELLA", pin: "4059" },
+      { nume: "ȘVEȚ STANISLAV", pin: "4183" },
+      { nume: "TARAN MIHAELA", pin: "4276" },
+      { nume: "TOCANĂ VICTORIA", pin: "4392" },
+      { nume: "ȚURCAN ADELINA", pin: "4468" },
+      { nume: "TEST PROFESOR (Probă)", pin: "0000" }
+    ];
+
+    /* =========================================================================
+       2. BANCA DE VARIANTE (MANUAL GEOGRAFIE CLASA A X-A, LITOSFERA)
+       ========================================================================= */
+    const BANCA = {
+      item1: [
+        {
+          id: "V1",
+          t1: "Astenosferă",
+          h1: "Precizează localizarea în structura internă a Pământului, proprietățile fizice și rolul geologic.",
+          t2: "Unitate de relief",
+          h2: "Precizează definiția și criteriile de delimitare (aspect morfologic, altitudine, geneză/evoluție)."
+        },
+        {
+          id: "V2",
+          t1: "Litosferă",
+          h1: "Precizează din ce straturi este alcătuită, grosimea/poziția și starea fizică.",
+          t2: "Podiș",
+          h2: "Precizează altitudinea, aspectul interfluviilor/văilor și tipurile după poziție (platformă/orogen)."
+        },
+        {
+          id: "V3",
+          t1: "Subducție",
+          h1: "Precizează procesul de deplasare a plăcilor, tipul de placă subdusă și fenomenele asociate.",
+          t2: "Placă litosferică",
+          h2: "Precizează ce reprezintă ca fragment al scoarței, dinamica și zonele de creștere/consum."
+        },
+        {
+          id: "V4",
+          t1: "Sial",
+          h1: "Precizează poziția, grosimea, compoziția chimică principală și corespondența cu litosfera.",
+          t2: "Crustă continentală",
+          h2: "Precizează grosimea medie și cele trei pături din structura sa."
+        }
+      ],
+
+      item2: [
+        { id: "E1", ans: "A", text: "Stratul extern, solid al Pământului care include scoarța terestră și partea superioară a mantalei constituie litosfera." },
+        { id: "E2", ans: "A", text: "Canionul este o vale adâncă și îngustă de natură erozivă, adesea având versanți în trepte." },
+        { id: "E3", ans: "A", text: "Curba hipsometrică este o reprezentare grafică a cotei-părți din suprafața scoarței terestre ocupate de treptele de relief." },
+        { id: "E4", ans: "F", text: "Munții-bloc s-au format prin acțiunea mișcărilor de cutare și înălțare a scoarței terestre." },
+        { id: "E5", ans: "A", text: "Peșterile sunt goluri naturale subterane, formate ca rezultat al procesului de dizolvare a rocilor solubile." },
+        { id: "E6", ans: "F", text: "Crusta oceanică are în structura sa toate cele trei pături: sedimentară, granitică și bazaltică." },
+        { id: "E7", ans: "A", text: "Undele seismice transversale (S) se propagă numai prin mediul solid și nu trec prin nucleul extern." },
+        { id: "E8", ans: "A", text: "Planul Benioff reprezintă planul înclinat de-a lungul căruia are loc subducția unei plăci litosferice." },
+        { id: "E9", ans: "F", text: "Mișcările tectonice oscilatorii (epirogenetice) produc ruperea și cutarea intensă a stratelor de roci." },
+        { id: "E10", ans: "A", text: "Stratovulcanii se formează în urma erupțiilor explozive ale lavelor acide, vâscoase, având pante mari." },
+        { id: "E11", ans: "F", text: "Faleza și platforma de abraziune sunt forme de relief litoral create prin acumulare marină." },
+        { id: "E12", ans: "A", text: "Barcanele sunt dune mobile de nisip în formă de semilună, orientate cu partea convexă spre direcția vântului." },
+        { id: "E13", ans: "F", text: "Placa Pacifică este alcătuită în proporție egală din crustă continentală și crustă oceanică." },
+        { id: "E14", ans: "A", text: "Fiordurile sunt văi glaciare vechi, modelate până la nivelul mării și inundate ulterior de apele marine." },
+        { id: "E15", ans: "A", text: "Platformele reprezintă regiuni rigide ale crustei continentale, cu seismicitate redusă și lipsa vulcanismului." }
+      ],
+
+      item3: [
+        {
+          id: "V1",
+          rows: [
+            { c0: "Relief gravitațional", c1: null, c2: null },
+            { c0: null, c1: "Eroziune eoliană", c2: null },
+            { c0: "Relief torențial", c1: null, c2: null }
+          ]
+        },
+        {
+          id: "V2",
+          rows: [
+            { c0: "Relief carstic", c1: null, c2: null },
+            { c0: null, c1: "Exarație glaciară", c2: null },
+            { c0: "Relief fluvial", c1: null, c2: null }
+          ]
+        },
+        {
+          id: "V3",
+          rows: [
+            { c0: "Relief gravitațional", c1: null, c2: null },
+            { c0: null, c1: "Abraziune marină", c2: null },
+            { c0: "Relief carstic", c1: null, c2: null }
+          ]
+        }
+      ],
+
+      item4: [
+        {
+          id: "V1",
+          categorii: ["Sedimentară", "Magmatică"],
+          etichete: ["Roci sedimentare", "Roci magmatice"],
+          roci: [
+            { nume: "Calcar", cat: "Sedimentară" },
+            { nume: "Nisip", cat: "Sedimentară" },
+            { nume: "Bazalt", cat: "Magmatică" },
+            { nume: "Granit", cat: "Magmatică" }
+          ]
+        },
+        {
+          id: "V2",
+          categorii: ["Sedimentară", "Magmatică"],
+          etichete: ["Roci sedimentare", "Roci magmatice"],
+          roci: [
+            { nume: "Gresie", cat: "Sedimentară" },
+            { nume: "Argilă", cat: "Sedimentară" },
+            { nume: "Obsidian", cat: "Magmatică" },
+            { nume: "Gabro", cat: "Magmatică" }
+          ]
+        },
+        {
+          id: "V3",
+          categorii: ["Sedimentară", "Metamorfică"],
+          etichete: ["Roci sedimentare", "Roci metamorfice"],
+          roci: [
+            { nume: "Cretă", cat: "Sedimentară" },
+            { nume: "Cărbune", cat: "Sedimentară" },
+            { nume: "Marmură", cat: "Metamorfică" },
+            { nume: "Cuarțit", cat: "Metamorfică" }
+          ]
+        }
+      ],
+
+      item6: [
+        { id: "V1", compA: "atmosferă", compB: "vegetație" },
+        { id: "V2", compA: "atmosferă", compB: "apele continentale (hidrosferă)" },
+        { id: "V3", compA: "vegetație", compB: "activitățile umane (societate)" }
+      ],
+
+      item7: [
+        { id: "V1", hazard: "Cutremurele de pământ", genitiv: "cutremurelor de pământ" },
+        { id: "V2", hazard: "Erupțiile vulcanice", genitiv: "erupțiilor vulcanice" },
+        { id: "V3", hazard: "Alunecările de teren", genitiv: "alunecărilor de teren" }
+      ]
+    };
+
+    /* =========================================================================
+       3. STAREA EVALUĂRII
+       ========================================================================= */
+    const state = {
+      active: false,
+      finished: false,
+      submitting: false,
+      wasFullscreen: false,
+      nume: "",
+      pin: "",
+      startTs: 0,
+      endTs: 0,
+      currentSlide: 0, // 0..6
+      slideStartTs: 0,
+      timpSlide: { I1: 0, I2: 0, I3: 0, I4: 0, I5: 0, I6: 0, I7: 0 },
+      remainingSec: DURATA_MINUTE * 60,
+      abateri: 0,
+      lastViolationTs: 0,
+      inGracePeriod: false,
+      timerId: null,
+      watermarkId: null,
+      countdownId: null,
+      varianta: null,
+      raspunsuri: {
+        i1_1: "", i1_2: "",
+        i2: {},
+        i3: {},
+        i4: {},
+        i5_dt: "", i5_grad: "", i5_dh: "", i5_habs: "",
+        i6_u1: "", i6_u2: "",
+        i6_a_mec: "", i6_a_ex: "",
+        i6_b_mec: "", i6_b_ex: "",
+        i7_cauza: "", i7_nat: "", i7_soc: "", i7_prev: "", i7_act: ""
+      },
+      lastPayload: null
+    };
+
+    /* =========================================================================
+       4. UTILITARE & GENERARE VARIANTE
+       ========================================================================= */
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, sec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    function formatHHMM() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2500);
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function genereazaItem5() {
+      const deltaTOpts = [18, 24, 30, 36];
+      const deltaT = pickRandom(deltaTOpts);
+      // Alegem tBaza astfel încât tVarf = tBaza - deltaT să fie întotdeauna negativ
+      const tBazaOpts = [12, 14, 16, 18, 20].filter(t => t < deltaT);
+      const tBaza = pickRandom(tBazaOpts);
+      const tVarf = tBaza - deltaT;
+      const hBaza = pickRandom([150, 200, 250, 300, 350, 400]);
+      const deltaH = (deltaT / 6) * 1000;
+      const hAbs = deltaH + hBaza;
+      return { deltaT, tBaza, tVarf, hBaza, deltaH, hAbs };
+    }
+
+    function genereazaVariantaElev() {
+      const v1 = pickRandom(BANCA.item1);
+      const v2 = shuffle(BANCA.item2).slice(0, 5);
+      const v3 = pickRandom(BANCA.item3);
+      const v4Raw = pickRandom(BANCA.item4);
+      const v4 = {
+        id: v4Raw.id,
+        categorii: v4Raw.categorii,
+        etichete: v4Raw.etichete,
+        roci: shuffle(v4Raw.roci)
+      };
+      const v5 = genereazaItem5();
+      const v6 = pickRandom(BANCA.item6);
+      const v7 = pickRandom(BANCA.item7);
+      return { v1, v2, v3, v4, v5, v6, v7 };
+    }
+
+    /* =========================================================================
+       5. COMUNICARE CU GOOGLE APPS SCRIPT (POST text/plain;charset=utf-8)
+       ========================================================================= */
+    async function postToSheets(payload) {
+      const res = await fetch(WEB_APP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const txt = await res.text();
+      try {
+        return JSON.parse(txt);
+      } catch (e) {
+        return { ok: true, raw: txt };
+      }
+    }
+
+    function sendBackgroundPing(payload) {
+      fetch(WEB_APP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      }).catch(() => {
+        // Ping-ul de progres/avertisment nu întrerupe evaluarea elevului
+      });
+    }
+
+    /* =========================================================================
+       6. INIȚIALIZARE & AUTENTIFICARE
+       ========================================================================= */
+    function init() {
+      const sel = document.getElementById("sel-elev");
+      CATALOG.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item.nume;
+        opt.textContent = item.nume;
+        sel.appendChild(opt);
+      });
+
+      document.getElementById("btn-start").addEventListener("click", handleStart);
+      document.getElementById("btn-next").addEventListener("click", handleNextClick);
+      document.getElementById("btn-return-fullscreen").addEventListener("click", handleReturnFullscreen);
+      document.getElementById("btn-confirm-cancel").addEventListener("click", () => {
+        document.getElementById("confirm-modal").style.display = "none";
+      });
+      document.getElementById("btn-confirm-proceed").addEventListener("click", () => {
+        document.getElementById("confirm-modal").style.display = "none";
+        proceedToNextSlide();
+      });
+      document.getElementById("btn-retry-send").addEventListener("click", retrySubmit);
+      document.getElementById("btn-download-backup").addEventListener("click", downloadBackup);
+    }
+
+    function showStartError(msg) {
+      const el = document.getElementById("start-error");
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+
+    async function requestFullscreenSafe() {
+      const root = document.documentElement;
+      try {
+        if (root.requestFullscreen) {
+          await root.requestFullscreen();
+          state.wasFullscreen = true;
+        } else if (root.webkitRequestFullscreen) {
+          await root.webkitRequestFullscreen();
+          state.wasFullscreen = true;
+        }
+      } catch (e) {
+        state.wasFullscreen = false;
+      }
+    }
+
+    async function handleStart() {
+      const errBox = document.getElementById("start-error");
+      errBox.style.display = "none";
+
+      const nume = document.getElementById("sel-elev").value;
+      const pin = document.getElementById("inp-pin").value.trim();
+      const parola = document.getElementById("inp-parola").value.trim();
+
+      if (!nume) return showStartError("Selectează numele și prenumele tău din catalog.");
+      if (!pin || pin.length !== 4) return showStartError("Introdu codul PIN individual din 4 cifre.");
+      if (parola !== PAROLA_TEST) return showStartError("Parola testului este incorectă.");
+
+      const elev = CATALOG.find(e => e.nume === nume);
+      if (!elev || elev.pin !== pin) {
+        return showStartError("Codul PIN introdus nu corespunde elevului selectat.");
+      }
+
+      const btn = document.getElementById("btn-start");
+      btn.disabled = true;
+      btn.textContent = "Se verifică accesul pe server...";
+
+      // Solicităm fullscreen imediat pe gestul de click al elevului
+      await requestFullscreenSafe();
+
+      try {
+        const resp = await postToSheets({
+          action: "start",
+          nume: nume,
+          clasa: CLASA,
+          pin: pin
+        });
+
+        if (resp && resp.blocked) {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            try { await document.exitFullscreen(); } catch (e) {}
+          }
+          btn.disabled = false;
+          btn.textContent = "Începe evaluarea →";
+          return showStartError("Acest elev a finalizat deja evaluarea și nu poate reintra.");
+        }
+
+        if (resp && resp.ok === false) {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            try { await document.exitFullscreen(); } catch (e) {}
+          }
+          btn.disabled = false;
+          btn.textContent = "Începe evaluarea →";
+          return showStartError(resp.mesaj || "Nu s-a putut porni evaluarea. Anunță profesorul.");
+        }
+      } catch (err) {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          try { await document.exitFullscreen(); } catch (e) {}
+        }
+        btn.disabled = false;
+        btn.textContent = "Începe evaluarea →";
+        return showStartError("Eroare de conexiune cu Google Sheets. Verifică internetul și încearcă din nou.");
+      }
+
+      // Pornire efectivă a evaluării
+      state.nume = nume;
+      state.pin = pin;
+      state.varianta = genereazaVariantaElev();
+      state.startTs = Date.now();
+      state.currentSlide = 0;
+      state.slideStartTs = Date.now();
+      state.remainingSec = DURATA_MINUTE * 60;
+      state.abateri = 0;
+      state.active = true;
+      state.finished = false;
+      state.inGracePeriod = true;
+
+      document.body.classList.add("exam-active");
+      document.getElementById("tb-name").textContent = state.nume;
+      document.getElementById("tb-class").textContent = CLASA;
+      document.getElementById("top-bar").style.display = "block";
+
+      // Filigran diagonal SVG
+      updateWatermark();
+      document.getElementById("watermark-overlay").style.display = "block";
+      state.watermarkId = setInterval(updateWatermark, 60000);
+
+      showScreen("screen-exam");
+      renderSlide();
+      startTimer();
+
+      // Activăm monitorizarea anti-copiere după tranziția în fullscreen
+      setTimeout(() => {
+        state.inGracePeriod = false;
+        attachAntiCheat();
+      }, 1800);
+    }
+
+    function updateWatermark() {
+      const text = `${state.nume} • ${CLASA} • ${formatHHMM()}`;
+      const safe = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="380" height="220"><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" transform="rotate(-26 190 110)" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="rgba(15, 23, 42, 0.065)">${safe}</text></svg>`;
+      const uri = `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;
+      document.getElementById("watermark-overlay").style.backgroundImage = uri;
+    }
+
+    /* =========================================================================
+       7. CRONOMETRU & TIMP PE SLIDE
+       ========================================================================= */
+    function startTimer() {
+      updateTimerUI();
+      state.timerId = setInterval(() => {
+        if (!state.active || state.finished) return;
+        state.remainingSec--;
+        updateTimerUI();
+        if (state.remainingSec <= 0) {
+          finishAndSubmit("Trimis (timp expirat)");
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const el = document.getElementById("tb-timer");
+      el.textContent = `⏱ ${formatMMSS(state.remainingSec)}`;
+      if (state.remainingSec <= 300) {
+        el.classList.add("low");
+      }
+    }
+
+    function recordCurrentSlideTime() {
+      if (!state.slideStartTs) return;
+      const elapsed = Math.max(0, Math.round((Date.now() - state.slideStartTs) / 1000));
+      const key = `I${state.currentSlide + 1}`;
+      state.timpSlide[key] = (state.timpSlide[key] || 0) + elapsed;
+      state.slideStartTs = Date.now();
+    }
+
+    /* =========================================================================
+       8. SISTEM ANTI-COPIERE (BLUR, DEBOUNCE 2000ms, 1 AVERTISMENT, ANULARE LA 2)
+       ========================================================================= */
+    function attachAntiCheat() {
+      document.addEventListener("visibilitychange", onVisibility);
+      window.addEventListener("blur", onBlur);
+      document.addEventListener("fullscreenchange", onFullscreenChange);
+      document.addEventListener("contextmenu", onContextMenu);
+      document.addEventListener("copy", onClipboardBlock);
+      document.addEventListener("cut", onClipboardBlock);
+      document.addEventListener("paste", onClipboardBlock);
+      document.addEventListener("keydown", onKeyDownBlock);
+    }
+
+    function detachAntiCheat() {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("blur", onBlur);
+      document.removeEventListener("fullscreenchange", onFullscreenChange);
+      document.removeEventListener("contextmenu", onContextMenu);
+      document.removeEventListener("copy", onClipboardBlock);
+      document.removeEventListener("cut", onClipboardBlock);
+      document.removeEventListener("paste", onClipboardBlock);
+      document.removeEventListener("keydown", onKeyDownBlock);
+    }
+
+    function onContextMenu(e) {
+      if (!state.active || state.finished) return;
+      e.preventDefault();
+      showToast("Click dreapta este dezactivat în timpul evaluării.");
+    }
+
+    function onClipboardBlock(e) {
+      if (!state.active || state.finished) return;
+      e.preventDefault();
+      showToast("Copierea și lipirea sunt interzise în timpul evaluării.");
+    }
+
+    function onKeyDownBlock(e) {
+      if (!state.active || state.finished) return;
+      const key = (e.key || "").toLowerCase();
+      const ctrl = e.ctrlKey || e.metaKey;
+
+      if (e.key === "F12") {
+        e.preventDefault();
+        showToast("Tasta F12 este blocată.");
+        return;
+      }
+      if (ctrl && e.shiftKey && (key === "i" || key === "j" || key === "c")) {
+        e.preventDefault();
+        showToast("Instrumentele de dezvoltare sunt blocate.");
+        return;
+      }
+      if (ctrl && (key === "u" || key === "c" || key === "v" || key === "x")) {
+        e.preventDefault();
+        showToast("Această combinație de taste este interzisă.");
+      }
+    }
+
+    function onVisibility() {
+      if (document.hidden) handleViolation();
+    }
+
+    function onBlur() {
+      handleViolation();
+    }
+
+    function onFullscreenChange() {
+      if (document.fullscreenElement) {
+        state.wasFullscreen = true;
+      } else if (state.wasFullscreen) {
+        handleViolation();
+      }
+    }
+
+    function handleViolation() {
+      if (!state.active || state.finished || state.inGracePeriod) return;
+      const now = Date.now();
+      // Debounce de 2000ms pentru a evita dublarea unei singure ieșiri
+      if (now - state.lastViolationTs < 2000) return;
+      state.lastViolationTs = now;
+
+      state.abateri++;
+      updateStatusStrip();
+
+      if (state.abateri === 1) {
+        // Prima abatere: blur + raportare warning + modal roșu 5 secunde
+        document.getElementById("exam-card").classList.add("blurred");
+        sendBackgroundPing({
+          action: "warning",
+          nume: state.nume,
+          clasa: CLASA,
+          pin: state.pin,
+          slide: `Item ${state.currentSlide + 1} / 7`,
+          abateri: state.abateri
+        });
+        openWarningModal();
+      } else {
+        // A doua abatere: anulare automată imediată
+        document.getElementById("warning-modal").style.display = "none";
+        document.getElementById("confirm-modal").style.display = "none";
+        document.getElementById("exam-card").classList.remove("blurred");
+        finishAndSubmit("Anulat (2 ieșiri)");
+      }
+    }
+
+    function updateStatusStrip() {
+      const strip = document.getElementById("status-strip");
+      const badge = document.getElementById("tb-abateri");
+      badge.textContent = `Abateri: ${state.abateri}`;
+      strip.classList.remove("status-amber", "status-red");
+      badge.classList.remove("pill-ok", "pill-warn", "pill-danger");
+
+      if (state.abateri === 0) {
+        badge.classList.add("pill-ok");
+      } else if (state.abateri === 1) {
+        strip.classList.add("status-amber");
+        badge.classList.add("pill-warn");
+      } else {
+        strip.classList.add("status-red");
+        badge.classList.add("pill-danger");
+      }
+    }
+
+    function openWarningModal() {
+      const modal = document.getElementById("warning-modal");
+      const cd = document.getElementById("warn-countdown");
+      const btn = document.getElementById("btn-return-fullscreen");
+      modal.style.display = "flex";
+      btn.disabled = true;
+
+      let sec = 5;
+      cd.textContent = sec;
+      clearInterval(state.countdownId);
+      state.countdownId = setInterval(() => {
+        sec--;
+        cd.textContent = Math.max(0, sec);
+        if (sec <= 0) {
+          clearInterval(state.countdownId);
+          btn.disabled = false;
+        }
+      }, 1000);
+    }
+
+    async function handleReturnFullscreen() {
+      state.inGracePeriod = true;
+      state.lastViolationTs = Date.now();
+      await requestFullscreenSafe();
+      document.getElementById("warning-modal").style.display = "none";
+      document.getElementById("exam-card").classList.remove("blurred");
+      setTimeout(() => {
+        state.inGracePeriod = false;
+      }, 1500);
+    }
+
+    /* =========================================================================
+       9. RANDAREA SLIDE-URILOR (ITEMII 1–7) ȘI SALVAREA RĂSPUNSURILOR
+       ========================================================================= */
+    function saveSlideInputs() {
+      const idx = state.currentSlide;
+      const r = state.raspunsuri;
+      const v = state.varianta;
+
+      if (idx === 0) {
+        r.i1_1 = (document.getElementById("i1-1")?.value || "").trim();
+        r.i1_2 = (document.getElementById("i1-2")?.value || "").trim();
+      } else if (idx === 1) {
+        v.v2.forEach(st => {
+          const checked = document.querySelector(`input[name="i2_${st.id}"]:checked`);
+          if (checked) r.i2[st.id] = checked.value;
+        });
+      } else if (idx === 2) {
+        for (let row = 0; row < 3; row++) {
+          for (let col = 0; col < 3; col++) {
+            const el = document.getElementById(`i3_${row}_${col}`);
+            if (el) r.i3[`${row}_${col}`] = el.value.trim();
+          }
+        }
+      } else if (idx === 3) {
+        // Salvat deja pe click pe butoanele rock-choice
+      } else if (idx === 4) {
+        r.i5_dt = (document.getElementById("i5-dt")?.value || "").trim();
+        r.i5_grad = document.getElementById("i5-grad")?.value || "";
+        r.i5_dh = (document.getElementById("i5-dh")?.value || "").trim();
+        r.i5_habs = (document.getElementById("i5-habs")?.value || "").trim();
+      } else if (idx === 5) {
+        r.i6_u1 = (document.getElementById("i6-u1")?.value || "").trim();
+        r.i6_u2 = (document.getElementById("i6-u2")?.value || "").trim();
+        r.i6_a_mec = (document.getElementById("i6-a-mec")?.value || "").trim();
+        r.i6_a_ex = (document.getElementById("i6-a-ex")?.value || "").trim();
+        r.i6_b_mec = (document.getElementById("i6-b-mec")?.value || "").trim();
+        r.i6_b_ex = (document.getElementById("i6-b-ex")?.value || "").trim();
+      } else if (idx === 6) {
+        r.i7_cauza = (document.getElementById("i7-cauza")?.value || "").trim();
+        r.i7_nat = (document.getElementById("i7-nat")?.value || "").trim();
+        r.i7_soc = (document.getElementById("i7-soc")?.value || "").trim();
+        r.i7_prev = (document.getElementById("i7-prev")?.value || "").trim();
+        r.i7_act = (document.getElementById("i7-act")?.value || "").trim();
+      }
+    }
+
+    function countEmptyFieldsOnCurrentSlide() {
+      const idx = state.currentSlide;
+      const r = state.raspunsuri;
+      const v = state.varianta;
+      let empty = 0;
+
+      if (idx === 0) {
+        if (!r.i1_1) empty++;
+        if (!r.i1_2) empty++;
+      } else if (idx === 1) {
+        v.v2.forEach(st => { if (!r.i2[st.id]) empty++; });
+      } else if (idx === 2) {
+        v.v3.rows.forEach((row, ri) => {
+          [row.c0, row.c1, row.c2].forEach((val, ci) => {
+            if (val === null && !r.i3[`${ri}_${ci}`]) empty++;
+          });
+        });
+      } else if (idx === 3) {
+        v.v4.roci.forEach(rk => { if (!r.i4[rk.nume]) empty++; });
+      } else if (idx === 4) {
+        if (!r.i5_dt) empty++;
+        if (!r.i5_grad) empty++;
+        if (!r.i5_dh) empty++;
+        if (!r.i5_habs) empty++;
+      } else if (idx === 5) {
+        [r.i6_u1, r.i6_u2, r.i6_a_mec, r.i6_a_ex, r.i6_b_mec, r.i6_b_ex].forEach(val => {
+          if (!val) empty++;
+        });
+      } else if (idx === 6) {
+        [r.i7_cauza, r.i7_nat, r.i7_soc, r.i7_prev, r.i7_act].forEach(val => {
+          if (!val) empty++;
+        });
+      }
+      return empty;
+    }
+
+    function renderSlide() {
+      const idx = state.currentSlide;
+      const v = state.varianta;
+      const r = state.raspunsuri;
+      const mount = document.getElementById("slide-mount");
+
+      document.getElementById("tb-progress").textContent = `Item ${idx + 1} din 7`;
+      const btnNext = document.getElementById("btn-next");
+      if (idx === 6) {
+        btnNext.textContent = "Finalizează și trimite lucrarea ✓";
+        btnNext.className = "btn btn-success";
+      } else {
+        btnNext.textContent = "Itemul următor →";
+        btnNext.className = "btn btn-primary";
+      }
+
+      let html = "";
+
+      // SLIDE 1 — ITEM 1 (4p, manual)
+      if (idx === 0) {
+        html = `
+          <div class="item-head">
+            <div class="item-head-left">
+              <span class="item-tag">Itemul 1</span>
+              <h2>Definirea noțiunilor geografice</h2>
+            </div>
+            <span class="item-pts">4 puncte</span>
+          </div>
+          <p class="item-prompt">Definește complet și corect științific următoarele două noțiuni (câte 2 puncte fiecare):</p>
+          <div class="form-group">
+            <label for="i1-1">1. ${escapeHtml(v.v1.t1)} (2 p)<br><span class="hint-small">${escapeHtml(v.v1.h1)}</span></label>
+            <textarea id="i1-1" placeholder="Scrie definiția pentru ${escapeHtml(v.v1.t1)}...">${escapeHtml(r.i1_1)}</textarea>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="i1-2">2. ${escapeHtml(v.v1.t2)} (2 p)<br><span class="hint-small">${escapeHtml(v.v1.h2)}</span></label>
+            <textarea id="i1-2" placeholder="Scrie definiția pentru ${escapeHtml(v.v1.t2)}...">${escapeHtml(r.i1_2)}</textarea>
+          </div>
+        `;
+      }
+
+      // SLIDE 2 — ITEM 2 (5p, auto)
+      else if (idx === 1) {
+        const list = v.v2.map((st, i) => {
+          const sel = r.i2[st.id] || "";
+          return `
+            <div class="tf-row">
+              <div class="tf-text"><strong>${i + 1}.</strong> ${escapeHtml(st.text)}</div>
+              <div class="tf-btns">
+                <label class="tf-opt ${sel === "A" ? "sel-A" : ""}" data-id="${st.id}" data-v="A">
+                  <input type="radio" name="i2_${st.id}" value="A" ${sel === "A" ? "checked" : ""} /> A
+                </label>
+                <label class="tf-opt ${sel === "F" ? "sel-F" : ""}" data-id="${st.id}" data-v="F">
+                  <input type="radio" name="i2_${st.id}" value="F" ${sel === "F" ? "checked" : ""} /> F
+                </label>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        html = `
+          <div class="item-head">
+            <div class="item-head-left">
+              <span class="item-tag">Itemul 2</span>
+              <h2>Adevărat sau Fals</h2>
+            </div>
+            <span class="item-pts">5 puncte • Corectare automată</span>
+          </div>
+          <p class="item-prompt">Selectează <strong>A</strong> dacă afirmația este adevărată sau <strong>F</strong> dacă este falsă:</p>
+          <div class="tf-list">${list}</div>
+        `;
+      }
+
+      // SLIDE 3 — ITEM 3 (6p, manual)
+      else if (idx === 2) {
+        const tbody = v.v3.rows.map((row, ri) => {
+          const cells = [row.c0, row.c1, row.c2].map((val, ci) => {
+            if (val !== null) {
+              return `<td class="prefilled">${escapeHtml(val)}</td>`;
+            }
+            const cur = r.i3[`${ri}_${ci}`] || "";
+            return `<td><input type="text" id="i3_${ri}_${ci}" value="${escapeHtml(cur)}" placeholder="Completează..." /></td>`;
+          }).join("");
+          return `<tr>${cells}</tr>`;
+        }).join("");
+
+        html = `
+          <div class="item-head">
+            <div class="item-head-left">
+              <span class="item-tag">Itemul 3</span>
+              <h2>Procese exogene și forme de relief create</h2>
+            </div>
+            <span class="item-pts">6 puncte</span>
+          </div>
+          <p class="item-prompt">
+            Completează cele 6 celule libere din tabel. <strong>Atenție:</strong> forma de relief din coloana a treia trebuie să fie rezultatul direct al procesului indicat în coloana a doua (fără a repeta denumirea din prima coloană).
+          </p>
+          <table class="exam-table">
+            <thead>
+              <tr>
+                <th>Tipul de relief exogen</th>
+                <th>Un proces exogen</th>
+                <th>O formă de relief exogen</th>
+              </tr>
+            </thead>
+            <tbody>${tbody}</tbody>
+          </table>
+        `;
+      }
+
+      // SLIDE 4 — ITEM 4 (4p, auto)
+      else if (idx === 3) {
+        const [c1, c2] = v.v4.categorii;
+        const cards = v.v4.roci.map((rk, i) => {
+          const cur = r.i4[rk.nume] || "";
+          return `
+            <div class="rock-item">
+              <div class="rock-title">${i + 1}. ${escapeHtml(rk.nume)}</div>
+              <div class="rock-btn-group">
+                <button type="button" class="rock-choice ${cur === c1 ? "selected" : ""}" data-rock="${escapeHtml(rk.nume)}" data-cat="${escapeHtml(c1)}">${escapeHtml(c1)}</button>
+                <button type="button" class="rock-choice ${cur === c2 ? "selected" : ""}" data-rock="${escapeHtml(rk.nume)}" data-cat="${escapeHtml(c2)}">${escapeHtml(c2)}</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        html = `
+          <div class="item-head">
+            <div class="item-head-left">
+              <span class="item-tag">Itemul 4</span>
+              <h2>Clasificarea rocilor după criteriul genezei</h2>
+            </div>
+            <span class="item-pts">4 puncte • Corectare automată</span>
+          </div>
+          <p class="item-prompt">Selectează categoria genetică corectă pentru fiecare dintre cele 4 roci (<strong>${escapeHtml(v.v4.etichete[0])}</strong> vs. <strong>${escapeHtml(v.v4.etichete[1])}</strong>):</p>
+          <div class="rock-list">${cards}</div>
+        `;
+      }
+
+      // SLIDE 5 — ITEM 5 (4p, auto)
+      else if (idx === 4) {
+        const p = v.v5;
+        html = `
+          <div class="item-head">
+            <div class="item-head-left">
+              <span class="item-tag">Itemul 5</span>
+              <h2>Calculul înălțimii absolute a muntelui</h2>
+            </div>
+            <span class="item-pts">4 puncte • Corectare automată</span>
+          </div>
+          <div class="problem-card">
+            Calculează înălțimea absolută a muntelui dacă în vârf temperatura aerului este de
+            <strong>${p.tVarf}°C</strong>, iar la altitudinea de <strong>${p.hBaza} m</strong> de la nivelul mării
+            temperatura este de <strong>+${p.tBaza}°C</strong>. Aplică gradientul termic vertical.
+          </div>
+          <div class="form-grid" style="margin-bottom: 0;">
+            <div class="form-group">
+              <label for="i5-dt">1. Diferența de temperatură (°C) — doar numărul</label>
+              <input type="number" id="i5-dt" value="${escapeHtml(r.i5_dt)}" placeholder="Ex: 30" />
+            </div>
+            <div class="form-group">
+              <label for="i5-grad">2. Valoarea gradientului termic vertical</label>
+              <select id="i5-grad">
+                <option value="">— Selectează valoarea —</option>
+                <option value="0,6°C / 100 m" ${r.i5_grad === "0,6°C / 100 m" ? "selected" : ""}>0,6°C / 100 m</option>
+                <option value="6°C / 100 m" ${r.i5_grad === "6°C / 100 m" ? "selected" : ""}>6°C / 100 m</option>
+                <option value="0,3°C / 100 m" ${r.i5_grad === "0,3°C / 100 m" ? "selected" : ""}>0,3°C / 100 m</option>
+                <option value="3°C / 100 m" ${r.i5_grad === "3°C / 100 m" ? "selected" : ""}>3°C / 100 m</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="i5-dh">3. Diferența de altitudine (în metri) — doar numărul</label>
+              <input type="number" id="i5-dh" value="${escapeHtml(r.i5_dh)}" placeholder="Ex: 5000" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="i5-habs">4. Înălțimea absolută a muntelui (în metri) — doar numărul</label>
+              <input type="number" id="i5-habs" value="${escapeHtml(r.i5_habs)}" placeholder="Ex: 5250" />
+            </div>
+          </div>
+        `;
+      }
+
+      // SLIDE 6 — ITEM 6 (6p, manual)
+      else if (idx === 5) {
+        const v6 = v.v6;
+        html = `
+          <div class="item-head">
+            <div class="item-head-left">
+              <span class="item-tag">Itemul 6</span>
+              <h2>Rolul reliefului în mediul geografic</h2>
+            </div>
+            <span class="item-pts">6 puncte</span>
+          </div>
+          <div class="sub-box">
+            <div class="sub-box-title">1. Indică două unități majore de relief ale uscatului numite concret de pe harta geografică (ex. un lanț muntos și o câmpie/podiș) (2 p)</div>
+            <div class="form-grid" style="margin-bottom: 0;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <input type="text" id="i6-u1" value="${escapeHtml(r.i6_u1)}" placeholder="Unitatea 1 de pe hartă..." />
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <input type="text" id="i6-u2" value="${escapeHtml(r.i6_u2)}" placeholder="Unitatea 2 de pe hartă..." />
+              </div>
+            </div>
+          </div>
+          <div class="sub-box">
+            <div class="sub-box-title">2a. Deduceți rolul reliefului pentru ${escapeHtml(v6.compA)} (2 p)</div>
+            <div class="form-grid" style="margin-bottom: 0;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="i6-a-mec">Mecanismul / explicația (1 p)</label>
+                <input type="text" id="i6-a-mec" value="${escapeHtml(r.i6_a_mec)}" placeholder="Cum influențează relieful..." />
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="i6-a-ex">Exemplu concret (1 p)</label>
+                <input type="text" id="i6-a-ex" value="${escapeHtml(r.i6_a_ex)}" placeholder="Exemplu concret..." />
+              </div>
+            </div>
+          </div>
+          <div class="sub-box" style="margin-bottom: 0;">
+            <div class="sub-box-title">2b. Deduceți rolul reliefului pentru ${escapeHtml(v6.compB)} (2 p)</div>
+            <div class="form-grid" style="margin-bottom: 0;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="i6-b-mec">Mecanismul / explicația (1 p)</label>
+                <input type="text" id="i6-b-mec" value="${escapeHtml(r.i6_b_mec)}" placeholder="Cum influențează relieful..." />
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="i6-b-ex">Exemplu concret (1 p)</label>
+                <input type="text" id="i6-b-ex" value="${escapeHtml(r.i6_b_ex)}" placeholder="Exemplu concret..." />
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // SLIDE 7 — ITEM 7 (5p, manual)
+      else if (idx === 6) {
+        const v7 = v.v7;
+        html = `
+          <div class="item-head">
+            <div class="item-head-left">
+              <span class="item-tag">Itemul 7</span>
+              <h2>Hazard natural: ${escapeHtml(v7.hazard)}</h2>
+            </div>
+            <span class="item-pts">5 puncte</span>
+          </div>
+          <p class="item-prompt">Evaluează fenomenul <strong>${escapeHtml(v7.genitiv)}</strong> conform algoritmului de mai jos (câte 1 punct pentru fiecare cerință):</p>
+          <div class="form-group">
+            <label for="i7-cauza">1. O cauză științifică (sursă + proces) (1 p)</label>
+            <input type="text" id="i7-cauza" value="${escapeHtml(r.i7_cauza)}" placeholder="Deduce o cauză completă..." />
+          </div>
+          <div class="form-grid">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="i7-nat">2a. O consecință pentru componentele naturii (1 p)</label>
+              <input type="text" id="i7-nat" value="${escapeHtml(r.i7_nat)}" placeholder="Consecință în natură..." />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="i7-soc">2b. O consecință pentru societatea umană (1 p)</label>
+              <input type="text" id="i7-soc" value="${escapeHtml(r.i7_soc)}" placeholder="Consecință pentru oameni..." />
+            </div>
+          </div>
+          <div class="form-grid" style="margin-bottom: 0;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="i7-prev">3a. O măsură de prevenire / atenuare a riscului (1 p)</label>
+              <input type="text" id="i7-prev" value="${escapeHtml(r.i7_prev)}" placeholder="Măsură concretă..." />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="i7-act">3b. O acțiune corectă a populației afectate (1 p)</label>
+              <input type="text" id="i7-act" value="${escapeHtml(r.i7_act)}" placeholder="Acțiune în timpul sau după fenomen..." />
+            </div>
+          </div>
+        `;
+      }
+
+      mount.innerHTML = html;
+
+      // Evenimente A/F pe slide 2
+      if (idx === 1) {
+        mount.querySelectorAll(".tf-opt").forEach(lbl => {
+          lbl.addEventListener("click", () => {
+            const qid = lbl.dataset.id;
+            const val = lbl.dataset.v;
+            state.raspunsuri.i2[qid] = val;
+            mount.querySelectorAll(`.tf-opt[data-id="${qid}"]`).forEach(el => {
+              el.classList.remove("sel-A", "sel-F");
+            });
+            lbl.classList.add(val === "A" ? "sel-A" : "sel-F");
+            const radio = lbl.querySelector("input");
+            if (radio) radio.checked = true;
+          });
+        });
+      }
+
+      // Evenimente clasificare roci pe slide 4
+      if (idx === 3) {
+        mount.querySelectorAll(".rock-choice").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const rock = btn.dataset.rock;
+            const cat = btn.dataset.cat;
+            state.raspunsuri.i4[rock] = cat;
+            mount.querySelectorAll(`.rock-choice[data-rock="${CSS.escape(rock)}"]`).forEach(b => {
+              b.classList.remove("selected");
+            });
+            btn.classList.add("selected");
+          });
+        });
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleNextClick() {
+      saveSlideInputs();
+      const emptyCount = countEmptyFieldsOnCurrentSlide();
+      if (emptyCount > 0) {
+        const isLast = state.currentSlide === 6;
+        document.getElementById("confirm-modal-text").textContent = isLast
+          ? `Ai ${emptyCount} câmp(uri) necompletat(e) la ultimul item. Ești sigur că vrei să trimiți lucrarea acum?`
+          : `Ai ${emptyCount} câmp(uri) necompletat(e) pe acest slide. Nu vei mai putea reveni la acest item. Continui?`;
+        document.getElementById("confirm-modal").style.display = "flex";
+        return;
+      }
+      proceedToNextSlide();
+    }
+
+    function proceedToNextSlide() {
+      recordCurrentSlideTime();
+      if (state.currentSlide < 6) {
+        state.currentSlide++;
+        renderSlide();
+        sendBackgroundPing({
+          action: "progress",
+          nume: state.nume,
+          clasa: CLASA,
+          pin: state.pin,
+          slide: `Item ${state.currentSlide + 1} / 7`,
+          abateri: state.abateri
+        });
+      } else {
+        finishAndSubmit("Trimis");
+      }
+    }
+
+    /* =========================================================================
+       10. CORECTARE AUTOMATĂ (13p) ȘI CONSTRUIRE PAYLOAD EXACT PENTRU COD.GS
+       ========================================================================= */
+    function evalueazaAuto() {
+      const v = state.varianta;
+      const r = state.raspunsuri;
+
+      // Item 2 (5p)
+      let scorI2 = 0;
+      const detI2 = v.v2.map(st => {
+        const ales = r.i2[st.id] || "-";
+        const ok = ales === st.ans;
+        if (ok) scorI2++;
+        return `${st.id}:${ales}(${ok ? "ok" : "x"})`;
+      }).join(", ");
+
+      // Item 4 (4p)
+      let scorI4 = 0;
+      const detI4 = v.v4.roci.map(rk => {
+        const ales = r.i4[rk.nume] || "-";
+        const ok = ales === rk.cat;
+        if (ok) scorI4++;
+        return `${rk.nume}=${ales}(${ok ? "ok" : "x"})`;
+      }).join(", ");
+
+      // Item 5 (4p) — inclusiv punct pe metodă la pasul 4
+      let scorI5 = 0;
+      const p = v.v5;
+      const dtVal = r.i5_dt !== "" ? Number(r.i5_dt) : NaN;
+      const dhVal = r.i5_dh !== "" ? Number(r.i5_dh) : NaN;
+      const habsVal = r.i5_habs !== "" ? Number(r.i5_habs) : NaN;
+
+      if (!isNaN(dtVal) && dtVal === p.deltaT) scorI5++;
+      if (r.i5_grad === "0,6°C / 100 m") scorI5++;
+      if (!isNaN(dhVal) && dhVal === p.deltaH) scorI5++;
+      if (!isNaN(habsVal) && (habsVal === p.hAbs || (!isNaN(dhVal) && habsVal === dhVal + p.hBaza))) {
+        scorI5++;
+      }
+
+      const detI5 = `tVarf=${p.tVarf}°C, tBaza=+${p.tBaza}°C, hBaza=${p.hBaza}m -> Corect: dT=${p.deltaT}, dH=${p.deltaH}, Habs=${p.hAbs} | Elev: dT=${r.i5_dt || "-"}, grad=${r.i5_grad || "-"}, dH=${r.i5_dh || "-"}, Habs=${r.i5_habs || "-"}`;
+
+      const detaliiAuto = `I2: [${detI2}] | I4 [${v.v4.id}]: ${detI4} | I5: ${detI5}`;
+
+      return { scorI2, scorI4, scorI5, detaliiAuto };
+    }
+
+    function buildSubmitPayload(statusFinal) {
+      const v = state.varianta;
+      const r = state.raspunsuri;
+      const auto = evalueazaAuto();
+      const durataMin = ((state.endTs - state.startTs) / 60000).toFixed(1);
+
+      // Item 1 formatat
+      const raspunsI1 = `[${v.v1.id}: ${v.v1.t1} / ${v.v1.t2}] ${v.v1.t1}: ${r.i1_1 || "-"} || ${v.v1.t2}: ${r.i1_2 || "-"}`;
+
+      // Item 3 formatat
+      const i3Rows = v.v3.rows.map((row, ri) => {
+        const tip = row.c0 !== null ? row.c0 : (r.i3[`${ri}_0`] || "-");
+        const proc = row.c1 !== null ? row.c1 : (r.i3[`${ri}_1`] || "-");
+        const form = row.c2 !== null ? row.c2 : (r.i3[`${ri}_2`] || "-");
+        return `R${ri + 1} (${tip}): Proces=${proc} / Formă=${form}`;
+      }).join(" || ");
+      const raspunsI3 = `[${v.v3.id}] ${i3Rows}`;
+
+      // Item 6 formatat
+      const raspunsI6 = `[${v.v6.id}: ${v.v6.compA} / ${v.v6.compB}] 1: ${r.i6_u1 || "-"}; ${r.i6_u2 || "-"} || 2a (Mecanism): ${r.i6_a_mec || "-"} / (Exemplu): ${r.i6_a_ex || "-"} || 2b (Mecanism): ${r.i6_b_mec || "-"} / (Exemplu): ${r.i6_b_ex || "-"}`;
+
+      // Item 7 formatat
+      const raspunsI7 = `[${v.v7.id}: ${v.v7.hazard}] 1.Cauză: ${r.i7_cauza || "-"} || 2a.Natură: ${r.i7_nat || "-"} || 2b.Societate: ${r.i7_soc || "-"} || 3a.Prevenire: ${r.i7_prev || "-"} || 3b.Acțiune: ${r.i7_act || "-"}`;
+
+      return {
+        action: "submit",
+        nume: state.nume,
+        clasa: CLASA,
+        pin: state.pin,
+        status: statusFinal,
+        abateri: state.abateri,
+        durataMin: durataMin,
+        timpSlide: state.timpSlide,
+        scorI2: auto.scorI2,
+        scorI4: auto.scorI4,
+        scorI5: auto.scorI5,
+        detaliiAuto: auto.detaliiAuto,
+        raspunsI1: raspunsI1,
+        raspunsI3: raspunsI3,
+        raspunsI6: raspunsI6,
+        raspunsI7: raspunsI7
+      };
+    }
+
+    async function finishAndSubmit(statusFinal) {
+      if (state.finished) return;
+      saveSlideInputs();
+      recordCurrentSlideTime();
+
+      state.active = false;
+      state.finished = true;
+      state.endTs = Date.now();
+
+      clearInterval(state.timerId);
+      clearInterval(state.watermarkId);
+      clearInterval(state.countdownId);
+      detachAntiCheat();
+
+      if (document.fullscreenElement && document.exitFullscreen) {
+        try { await document.exitFullscreen(); } catch (e) {}
+      }
+
+      document.body.classList.remove("exam-active");
+      document.getElementById("watermark-overlay").style.display = "none";
+      document.getElementById("warning-modal").style.display = "none";
+      document.getElementById("confirm-modal").style.display = "none";
+      document.getElementById("exam-card").classList.remove("blurred");
+
+      const payload = buildSubmitPayload(statusFinal);
+      state.lastPayload = payload;
+
+      showScreen("screen-final");
+      await executeSubmit(payload);
+    }
+
+    async function executeSubmit(payload) {
+      document.getElementById("final-loading").style.display = "block";
+      document.getElementById("final-result").style.display = "none";
+
+      const autoTotal = payload.scorI2 + payload.scorI4 + payload.scorI5;
+      const isCancelled = payload.status.toLowerCase().includes("anulat");
+
+      try {
+        const resp = await postToSheets(payload);
+        if (resp && resp.ok === false && !resp.duplicate) {
+          throw new Error(resp.eroare || "Eroare server");
+        }
+        renderFinalUI(true, payload, autoTotal, isCancelled);
+      } catch (err) {
+        renderFinalUI(false, payload, autoTotal, isCancelled);
+      }
+    }
+
+    function renderFinalUI(success, payload, autoTotal, isCancelled) {
+      document.getElementById("final-loading").style.display = "none";
+      document.getElementById("final-result").style.display = "block";
+
+      const banner = document.getElementById("final-banner");
+      const title = document.getElementById("final-title");
+      const subtitle = document.getElementById("final-subtitle");
+      const errActions = document.getElementById("final-error-actions");
+
+      document.getElementById("res-auto").textContent = `${autoTotal} / 13 p`;
+      document.getElementById("res-status").textContent = payload.status;
+      document.getElementById("res-abateri").textContent = String(payload.abateri);
+
+      if (!success) {
+        banner.className = "final-banner net-err";
+        title.textContent = "Conexiunea la internet a eșuat!";
+        subtitle.textContent = "Lucrarea nu a ajuns încă în Google Sheets. Apasă „Reîncearcă trimiterea” sau descarcă imediat copia de rezervă (.txt) și predă-o profesorului.";
+        errActions.style.display = "flex";
+      } else if (isCancelled) {
+        banner.className = "final-banner cancelled";
+        title.textContent = "Evaluare anulată (2 ieșiri din fereastra testului)";
+        subtitle.textContent = `Lucrarea elevului ${payload.nume} a fost blocată și transmisă automat profesorului în Google Sheets.`;
+        errActions.style.display = "none";
+      } else {
+        banner.className = "final-banner ok";
+        title.textContent = "Lucrarea a fost trimisă cu succes în Google Sheets!";
+        subtitle.textContent = `Elev: ${payload.nume} (${payload.clasa}) • Durată: ${payload.durataMin} min.`;
+        errActions.style.display = "none";
+      }
+    }
+
+    async function retrySubmit() {
+      if (!state.lastPayload) return;
+      await executeSubmit(state.lastPayload);
+    }
+
+    function downloadBackup() {
+      if (!state.lastPayload) return;
+      const p = state.lastPayload;
+      const autoTotal = p.scorI2 + p.scorI4 + p.scorI5;
+      const content = [
+        "=== COPIE DE REZERVĂ — EVALUARE SUMATIVĂ LITOSFERA (CLASA 10-a B) ===",
+        `Elev: ${p.nume} | PIN: ${p.pin} | Clasa: ${p.clasa}`,
+        `Status: ${p.status} | Abateri: ${p.abateri} | Durată: ${p.durataMin} min`,
+        `Timp pe slide-uri (sec): ${JSON.stringify(p.timpSlide)}`,
+        "---------------------------------------------------------------------",
+        `PUNCTAJ AUTOMAT: ${autoTotal} / 13 p (I2=${p.scorI2}/5, I4=${p.scorI4}/4, I5=${p.scorI5}/4)`,
+        `DETALII AUTO: ${p.detaliiAuto}`,
+        "---------------------------------------------------------------------",
+        `ITEM 1 (4p): ${p.raspunsI1}`,
+        `ITEM 3 (6p): ${p.raspunsI3}`,
+        `ITEM 6 (6p): ${p.raspunsI6}`,
+        `ITEM 7 (5p): ${p.raspunsI7}`,
+        "---------------------------------------------------------------------",
+        "JSON COMPLET:",
+        JSON.stringify(p)
+      ].join("\n");
+
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Rezerva_Litosfera_${p.nume.replace(/\s+/g, "_")}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
