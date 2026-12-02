@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test de încălzire — Informatică (Clasa a XI-a, Tipuri de date structurate)</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-hover: #152b47;
+      --accent: #2563eb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --ok: #166534;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --err: #b91c1c;
+      --err-bg: #fef2f2;
+      --err-border: #fecaca;
+      --info-bg: #eff6ff;
+      --info-border: #bfdbfe;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 920px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+      padding: 28px 32px;
+      border: 1px solid #e2e8f0;
+    }
+    .badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.4px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      color: var(--primary);
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      color: var(--primary);
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      color: var(--primary);
+    }
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .info-box {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    .info-box strong { color: var(--primary); }
+    .info-box ul { margin: 8px 0 0; padding-left: 20px; }
+    .info-box li { margin-bottom: 4px; }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    }
+    .topbar-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .pill {
+      background: rgba(255,255,255,0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .pill.practice {
+      background: #16a34a;
+      color: #fff;
+    }
+    .pill.timer {
+      background: #0f172a;
+      font-family: Consolas, monospace;
+      font-size: 14px;
+      padding: 4px 12px;
+    }
+    .nav-strip {
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: var(--text);
+      background: #fff;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    textarea.code-input {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 13.5px;
+      background: #fcfdff;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 11px 20px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.05s;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn:active { transform: translateY(1px); }
+    .btn-success { background: #15803d; }
+    .btn-success:hover { background: #166534; }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid #cbd5e1;
+    }
+    .btn-outline:hover { background: #f8fafc; border-color: var(--primary); }
+    .actions-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Question blocks */
+    .domain-tag {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #1e3a5f;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 13.8px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      margin: 12px 0 18px;
+      border: 1px solid #334155;
+      line-height: 1.5;
+    }
+    .mcq-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .mcq-q {
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 14.5px;
+    }
+    .mcq-opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .mcq-opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 9px 12px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.12s;
+    }
+    .mcq-opt:hover { border-color: var(--accent); background: #eff6ff; }
+    .mcq-opt input { width: auto; margin: 0; accent-color: var(--accent); }
+
+    .sit-row, .expr-row {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      align-items: center;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+    }
+    .expr-lbl {
+      font-family: Consolas, monospace;
+      font-size: 13.6px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .subq-block { margin-bottom: 16px; }
+    .subq-block label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14.2px; }
+
+    .err-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
+    .err-row { display: grid; grid-template-columns: 36px 1fr; align-items: center; gap: 8px; }
+    .err-num {
+      font-weight: 700;
+      color: var(--primary);
+      text-align: center;
+      background: #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 0;
+    }
+
+    /* Results & Review */
+    .score-banner {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .score-big {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .review-item {
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      border: 1px solid #e2e8f0;
+    }
+    .review-item.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .review-item.bad { background: var(--err-bg); border-color: var(--err-border); }
+    .review-item.open { background: #f8fafc; border-color: #cbd5e1; }
+    .rev-exp { color: #334155; font-size: 13.3px; margin-top: 4px; }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .compare-box {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      white-space: pre-wrap;
+    }
+    .compare-box.model {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+    .compare-box code, .compare-box.mono {
+      font-family: Consolas, monospace;
+      font-size: 12.8px;
+    }
+    .hidden { display: none !important; }
+
+    @media (max-width: 720px) {
+      .mcq-opts, .expr-row, .sit-row, .compare-grid { grid-template-columns: 1fr; }
+      .card { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div id="topWrap" class="hidden">
+    <div class="topbar">
+      <div class="topbar-meta">
+        <span class="pill practice">MOD ANTRENAMENT (FĂRĂ RESTRICȚII)</span>
+        <span class="pill">Informatică • Clasa a XI-a</span>
+        <span class="pill" id="tbStep">Item 1 / 6</span>
+      </div>
+      <div class="topbar-meta">
+        <span class="pill timer" id="tbTimer">Timp: 00:00</span>
+      </div>
+    </div>
+    <div class="nav-strip" id="navStrip"></div>
+  </div>
+
+  <!-- SCREEN 1: INTRO -->
+  <div id="screenIntro" class="container">
+    <div class="card">
+      <div class="badge">Test de încălzire • Acces liber (fără parolă / PIN)</div>
+      <h1>Antrenament — Unitatea 1: Tipuri de date structurate în limbajul PASCAL</h1>
+      <p class="subtitle">Model orientativ cu <strong>aceeași structură de 6 itemi (36 puncte)</strong> ca evaluarea sumativă reală, dar cu <strong>întrebări complet diferite</strong>, pentru exersare acasă sau în clasă.</p>
+
+      <div class="info-box">
+        <strong>Ce trebuie să știi despre acest test de încălzire:</strong>
+        <ul>
+          <li><strong>Acces liber:</strong> nu cere parolă, PIN și nu trimite note în catalog — rezultatul rămâne doar pe ecranul tău.</li>
+          <li><strong>Fără restricții:</strong> poți naviga liber înainte și înapoi între itemii 1–6 și poți folosi notițele pentru a înțelege structura cerințelor.</li>
+          <li><strong>Autoverificare instantă:</strong> la final primești punctajul automat la Itemii 1–3 (16 puncte) cu explicații, precum și <strong>rezolvările-model din barem</strong> la Itemii 4–6 (20 puncte) ca să îți compari răspunsurile.</li>
+          <li><strong>Atenție la evaluarea reală:</strong> în timpul evaluării sumative vor fi active parola, codul PIN, ecranul complet, navigarea într-un singur sens și alte combinații de itemi.</li>
+        </ul>
+      </div>
+
+      <div class="actions-row" style="justify-content: flex-end; border-top: none; margin-top: 6px; padding-top: 0;">
+        <button id="btnStartWarmup" class="btn btn-success">Începe testul de încălzire →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: SLIDES -->
+  <div id="screenExam" class="container hidden">
+    <div class="card">
+      <div id="slideContainer"></div>
+
+      <div class="actions-row">
+        <button id="btnPrev" class="btn btn-outline">← Itemul anterior</button>
+        <button id="btnNext" class="btn">Itemul următor →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: RESULTS & SELF-CHECK -->
+  <div id="screenResults" class="container hidden">
+    <div class="card">
+      <div class="badge">Autoverificare și barem</div>
+      <h1>Rezultatele testului de încălzire</h1>
+      <p class="subtitle">Verifică mai jos punctajul obținut la itemii obiectivi (I1–I3) și compară răspunsurile tale cu modelele corecte pentru itemii deschiși (I4–I6).</p>
+
+      <div class="score-banner">
+        <div>
+          <div style="font-size: 13.5px; color: #475569; font-weight: 600;">Punctaj itemi obiectivi (corectare automată)</div>
+          <div class="score-big" id="resAutoBig">0 / 16 puncte</div>
+        </div>
+        <div id="resBreakdown" style="font-size: 14px; color: #334155;"></div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="btnBackToEdit" class="btn btn-outline">← Revino la itemi</button>
+          <button id="btnRestart" class="btn">Reia testul de la zero ↻</button>
+        </div>
+      </div>
+
+      <div id="reviewContainer"></div>
+    </div>
+  </div>
+
+<script>
+(function() {
+  const RAW_DATA = {"i1": [{"q": "1) Cuvântul-cheie utilizat în limbajul PASCAL pentru definirea unui tip de date tablou este:", "opts": {"a": "record", "b": "array", "c": "set", "d": "file"}, "ans": "b", "exp": "Tablourile se definesc în PASCAL prin cuvântul-cheie array (ex.: array [1..10] of integer)."}, {"q": "2) Cum se compară două șiruri de caractere de tip string prin operații relaționale (<, >, =) în PASCAL?", "opts": {"a": "doar după lungimea lor", "b": "caracter cu caracter, de la stânga la dreapta, conform codului ASCII", "c": "de la dreapta la stânga", "d": "șirurile nu pot fi comparate"}, "ans": "b", "exp": "Șirurile se compară componentă cu componentă, de la stânga la dreapta, în ordinea caracterelor din tabelul ASCII."}, {"q": "3) Pentru două variabile E1 și E2 de același tip articol (record), instrucțiunea E1 := E2; este:", "opts": {"a": "interzisă în limbajul PASCAL", "b": "corectă — copiază toate câmpurile din E2 în E1", "c": "valabilă doar dacă articolul are un singur câmp", "d": "copiază doar câmpurile numerice"}, "ans": "b", "exp": "Două variabile de același tip record pot apărea într-o atribuire, copiindu-se simultan toate câmpurile."}, {"q": "4) În limbajul PASCAL, operația de diferență a două mulțimi A și B (elementele din A care nu sunt în B) se notează prin:", "opts": {"a": "+", "b": "*", "c": "-", "d": "/"}, "ans": "c", "exp": "La mulțimi: + este reuniunea, * este intersecția, iar - este diferența."}, {"q": "5) Ce proceduri PASCAL deschid un fișier existent pentru citire și, respectiv, îl închid la finalul prelucrării?", "opts": {"a": "rewrite(f) și read(f)", "b": "reset(f) și close(f)", "c": "assign(f) și eof(f)", "d": "open(f) și end(f)"}, "ans": "b", "exp": "reset(f) pregătește un fișier existent pentru citire, iar close(f) închide fișierul."}], "i2": [{"num": 1, "text": "Plățile lunare pentru energia electrică pe parcursul celor 12 luni ale anului, indexate de la 1 la 12", "ans": "tablou", "exp": "Valori de același tip (real) organizate într-o listă indexată 1..12 → tablou (array)."}, {"num": 2, "text": "Titlul unei lucrări de proiect (de exemplu 'Structuri de date in Pascal')", "ans": "sir", "exp": "O succesiune de caractere de lungime variabilă → șir de caractere (string)."}, {"num": 3, "text": "Fișa unui medicament din farmacie: denumirea (text), anul expirării (întreg) și prețul (real)", "ans": "articol", "exp": "Gruparea unor câmpuri de tipuri diferite sub un singur nume → articol (record)."}, {"num": 4, "text": "Colecția semnelor de punctuație (['.', ',', '!', '?']) folosită pentru verificări cu operatorul in", "ans": "multime", "exp": "Elemente distincte ale unui tip ordinal verificate prin apartenență (in) → mulțime (set)."}, {"num": 5, "text": "Arhivarea listei de abonați în fișierul extern 'ABONATI.DAT' pe discul calculatorului", "ans": "fisier", "exp": "Păstrarea permanentă a datelor pe un suport extern de memorie → fișier (file / text)."}], "i3": [{"label": "a) Numărul total de componente ale tabloului  var K: array [1..4, 1..5] of real;  =", "expr": "array [1..4, 1..5]", "accept": ["20"], "kind": "num", "display": "20", "exp": "4 linii × 5 coloane = 20 de componente."}, {"label": "b) Pentru S1 := 'Program'; S2 := '11';  valoarea  length(S1 + ' ' + S2)  =", "expr": "length('Program' + ' ' + '11')", "accept": ["10"], "kind": "num", "display": "10", "exp": "'Program' (7) + ' ' (1) + '11' (2) = 'Program 11', lungime 10."}, {"label": "c) Rezultatul comparației  'AB' < 'AA'  =", "expr": "'AB' < 'AA'", "accept": ["false"], "kind": "bool", "display": "false", "exp": "Primele caractere sunt egale ('A'='A'), iar la al doilea caracter 'B' nu este mai mic decât 'A' → false."}, {"label": "d) Rezultatul expresiei  5 in ([1..6] * [5..9])  =", "expr": "5 in ([1..6] * [5..9])", "accept": ["true"], "kind": "bool", "display": "true", "exp": "Intersecția [1..6] * [5..9] este [5, 6], iar 5 aparține acestei mulțimi → true."}, {"label": "e) Numărul total de valori (submulțimi) ale tipului  type T = set of 1..5;  =", "expr": "|set of 1..5|", "accept": ["32"], "kind": "num", "display": "32", "exp": "Tipul de bază 1..5 are n = 5 valori, deci tipul mulțime are 2^5 = 32 de valori (submulțimi)."}, {"label": "f) Pentru var D: record Pret, Reducere: integer; end; cu D.Pret := 80; D.Reducere := 15;  valoarea D.Pret - D.Reducere  =", "expr": "D.Pret - D.Reducere", "accept": ["65"], "kind": "num", "display": "65", "exp": "80 - 15 = 65."}], "i4_code": "type Melodie = record\n       Titlu : string[30];\n       DurataSec : integer;\n       Rating : real;\n     end;\n     Playlist = array [1..20] of Melodie;\n     FisierMuzica = file of Melodie;\nvar  PL : Playlist;   M : Melodie;   FM : FisierMuzica;", "i4_q": ["a) Precizați tipul indicilor și tipul componentelor pentru tabloul Playlist, precum și tipul de bază al fișierului FM:", "b) Scrieți notația PASCAL pentru câmpul DurataSec al celei de-a 6-a melodii din tabloul PL și instrucțiunea care copiază datele melodiei PL[2] în variabila M:", "c) Scrieți cele 4 apeluri de proceduri PASCAL (în ordinea corectă) pentru a asocia fișierul FM cu 'MUZICA.DAT', a-l deschide pentru scriere, a scrie variabila M și a-l închide:"], "i4_model": ["a) Playlist: tipul indicilor = 1..20 (subdomeniu al lui integer), tipul componentelor = Melodie (record); FM: tipul de bază = Melodie.", "b) Notația câmpului: PL[6].DurataSec;  instrucțiunea de copiere: M := PL[2];", "c) assign(FM, 'MUZICA.DAT');  rewrite(FM);  write(FM, M);  close(FM);"], "i5_q": ["a) Definiți tipul articol Telefon cu câmpurile Model (șir de caractere), MemorieGB (întreg) și Pret (real), apoi declarați variabila Tel de tip Telefon.", "b) Definiți tipul tablou unidimensional Preturi cu 8 componente reale (indici 1..8) și declarați variabila P de tip Preturi.", "c) Definiți tipul mulțime MultimeLitereMici pe baza subdomeniului 'a'..'f', declarați variabilele X, Y, Z de acest tip și scrieți instrucțiunea care memorează în Z reuniunea mulțimilor X și Y."], "i5_model": ["type Telefon = record\n       Model : string;\n       MemorieGB : integer;\n       Pret : real;\n     end;\nvar Tel : Telefon;", "type Preturi = array [1..8] of real;\nvar P : Preturi;", "type MultimeLitereMici = set of 'a'..'f';\nvar X, Y, Z : MultimeLitereMici;\n...\nZ := X + Y;"], "i6_code": "Program IncalzireStruct;\ntype Vector = array [0.5..4.5] of integer;\n     Sir = packed array [1..6] of char;\n     Mult = set of 1..20;\n     Fis = file of integer;\nvar  S : Sir;\n     M : Mult;\n     F1, F2 : Fis;\nbegin\n  S := 'Salut';\n  M := [3, 6, 9];\n  writeln(M[1]);\n  assign(F1, 'TEST.DAT');\n  rewrite(F1);\n  F2 := F1;\n  close(F1);\nend.", "i6_model_errs": ["1. Vector = array [0.5..4.5] of integer — indicii unui tablou trebuie să fie de tip ordinal (de ex. 1..4), nu real.", "2. S := 'Salut' — tipul packed array [1..6] of char cere exact 6 caractere, iar 'Salut' are 5 caractere (corect: 'Salut ' sau declarare cu string[6]).", "3. writeln(M[1]) — elementele unei mulțimi (set) nu pot fi accesate direct prin indice (se verifică doar apartenența cu operatorul in).", "4. F2 := F1 — în limbajul PASCAL atribuirea între variabile de tip fișier este interzisă."], "i6_model_prog": "Program IncalzireStruct;\ntype Vector = array [1..4] of integer;\n     Sir = string[6];\n     Mult = set of 1..20;\n     Fis = file of integer;\nvar  S : Sir;\n     M : Mult;\n     F1 : Fis;\nbegin\n  S := 'Salut';\n  M := [3, 6, 9];\n  if 3 in M then writeln(3);\n  assign(F1, 'TEST.DAT');\n  rewrite(F1);\n  write(F1, 10);\n  close(F1);\nend."};
+
+  const TYPE_LABELS = {
+    tablou: "tablou (array)",
+    sir: "șir de caractere (string)",
+    articol: "articol (record)",
+    multime: "mulțime (set)",
+    fisier: "fișier (file / text)"
+  };
+
+  let data = null;
+  let state = {
+    slide: 0,
+    seconds: 0,
+    timerId: null,
+    answers: null
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function shuffleArray(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function initSession() {
+    const letters = ["a", "b", "c", "d"];
+    // Shuffle MCQ options on each fresh attempt for better practice
+    const i1Shuffled = RAW_DATA.i1.map(item => {
+      const entries = shuffleArray(letters.map(l => ({ key: l, text: item.opts[l] })));
+      const newOpts = {};
+      let newAns = "a";
+      entries.forEach((e, idx) => {
+        const nl = letters[idx];
+        newOpts[nl] = e.text;
+        if (e.key === item.ans) newAns = nl;
+      });
+      return {
+        q: item.q,
+        opts: newOpts,
+        ans: newAns,
+        ansText: item.opts[item.ans],
+        exp: item.exp
+      };
+    });
+
+    const i2Shuffled = shuffleArray(RAW_DATA.i2).map((item, idx) => ({
+      num: idx + 1,
+      text: item.text,
+      ans: item.ans,
+      exp: item.exp
+    }));
+
+    data = {
+      i1: i1Shuffled,
+      i2: i2Shuffled,
+      i3: RAW_DATA.i3,
+      i4_code: RAW_DATA.i4_code,
+      i4_q: RAW_DATA.i4_q,
+      i4_model: RAW_DATA.i4_model,
+      i5_q: RAW_DATA.i5_q,
+      i5_model: RAW_DATA.i5_model,
+      i6_code: RAW_DATA.i6_code,
+      i6_model_errs: RAW_DATA.i6_model_errs,
+      i6_model_prog: RAW_DATA.i6_model_prog
+    };
+
+    state.slide = 0;
+    state.seconds = 0;
+    state.answers = {
+      i1: {},
+      i2: {},
+      i3: {},
+      i4: ["", "", ""],
+      i5: ["", "", ""],
+      i6_errs: ["", "", "", ""],
+      i6_prog: ""
+    };
+
+    if (state.timerId) clearInterval(state.timerId);
+    updateTimer();
+    state.timerId = setInterval(() => {
+      state.seconds++;
+      updateTimer();
+    }, 1000);
+  }
+
+  function updateTimer() {
+    const m = Math.floor(state.seconds / 60);
+    const s = state.seconds % 60;
+    $("tbTimer").textContent = `Timp: ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function renderNavStrip() {
+    const strip = $("navStrip");
+    let html = "";
+    const labels = ["1. Grilă", "2. Tipuri", "3. Expresii", "4. Analiză", "5. Declarații", "6. Depanare"];
+    labels.forEach((lbl, i) => {
+      const cls = i === state.slide ? "nav-btn active" : "nav-btn";
+      html += `<button class="${cls}" data-idx="${i}">${lbl}</button>`;
+    });
+    strip.innerHTML = html;
+    strip.querySelectorAll("button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        saveSlideAnswers();
+        state.slide = Number(btn.getAttribute("data-idx"));
+        renderSlide();
+      });
+    });
+  }
+
+  function renderSlide() {
+    const idx = state.slide;
+    $("tbStep").textContent = `Item ${idx + 1} / 6`;
+    renderNavStrip();
+
+    $("btnPrev").style.visibility = idx === 0 ? "hidden" : "visible";
+    const btnNext = $("btnNext");
+    if (idx === 5) {
+      btnNext.textContent = "Verifică răspunsurile și vezi baremul ✓";
+      btnNext.classList.add("btn-success");
+    } else {
+      btnNext.textContent = "Itemul următor →";
+      btnNext.classList.remove("btn-success");
+    }
+
+    let html = "";
+
+    if (idx === 0) {
+      html += '<div class="domain-tag">I. Domeniul Cunoaștere și înțelegere • 5 puncte</div>';
+      html += '<h2>Itemul 1 — Alegere multiplă</h2>';
+      html += '<p class="subtitle">Citiți enunțurile și selectați varianta corectă de răspuns (5 × 1 p. = 5 p.).</p>';
+      data.i1.forEach((item, qIdx) => {
+        html += `<div class="mcq-item"><div class="mcq-q">${escapeHtml(item.q)}</div><div class="mcq-opts">`;
+        ["a", "b", "c", "d"].forEach(l => {
+          const checked = state.answers.i1[qIdx] === l ? "checked" : "";
+          html += `<label class="mcq-opt">
+            <input type="radio" name="i1_q${qIdx}" value="${l}" ${checked} />
+            <span><strong>${l})</strong> ${escapeHtml(item.opts[l])}</span>
+          </label>`;
+        });
+        html += '</div></div>';
+      });
+    } else if (idx === 1) {
+      html += '<div class="domain-tag">I. Domeniul Cunoaștere și înțelegere • 5 puncte</div>';
+      html += '<h2>Itemul 2 — Alegerea tipului de date structurat potrivit</h2>';
+      html += '<p class="subtitle">Selectați tipul de date structurat cel mai potrivit din limbajul PASCAL pentru fiecare situație practică (5 × 1 p. = 5 p.).</p>';
+      data.i2.forEach((sItem, sIdx) => {
+        const cur = state.answers.i2[sIdx] || "";
+        html += `<div class="sit-row">
+          <div><strong>${sItem.num})</strong> ${escapeHtml(sItem.text)}</div>
+          <select id="i2_s${sIdx}">
+            <option value="">— Alege tipul structurat —</option>
+            <option value="tablou" ${cur==="tablou"?"selected":""}>tablou (array)</option>
+            <option value="sir" ${cur==="sir"?"selected":""}>șir de caractere (string)</option>
+            <option value="articol" ${cur==="articol"?"selected":""}>articol (record)</option>
+            <option value="multime" ${cur==="multime"?"selected":""}>mulțime (set)</option>
+            <option value="fisier" ${cur==="fisier"?"selected":""}>fișier (file / text)</option>
+          </select>
+        </div>`;
+      });
+    } else if (idx === 2) {
+      html += '<div class="domain-tag">II. Domeniul Aplicare și operare • 6 puncte</div>';
+      html += '<h2>Itemul 3 — Evaluarea expresiilor și construcțiilor PASCAL</h2>';
+      html += '<p class="subtitle">Determinați / calculați valoarea fiecărei expresii (6 × 1 p. = 6 p.). Scrieți doar rezultatul final (ex.: <code>20</code>, <code>true</code>, <code>false</code>).</p>';
+      data.i3.forEach((eItem, eIdx) => {
+        const cur = state.answers.i3[eIdx] || "";
+        html += `<div class="expr-row">
+          <div class="expr-lbl">${escapeHtml(eItem.label)}</div>
+          <input type="text" id="i3_e${eIdx}" value="${escapeHtml(cur)}" placeholder="Rezultat..." autocomplete="off" />
+        </div>`;
+      });
+    } else if (idx === 3) {
+      html += '<div class="domain-tag">II. Domeniul Aplicare și operare • 6 puncte</div>';
+      html += '<h2>Itemul 4 — Analiza structurilor de date</h2>';
+      html += '<p class="subtitle">Analizați secvența declarativă în limbajul PASCAL și răspundeți la cele 3 cerințe (3 × 2 p. = 6 p.).</p>';
+      html += `<div class="code-box">${escapeHtml(data.i4_code)}</div>`;
+      data.i4_q.forEach((qTxt, qIdx) => {
+        html += `<div class="subq-block">
+          <label for="i4_q${qIdx}">${escapeHtml(qTxt)}</label>
+          <textarea id="i4_q${qIdx}" rows="2" placeholder="Scrie răspunsul aici...">${escapeHtml(state.answers.i4[qIdx] || "")}</textarea>
+        </div>`;
+      });
+    } else if (idx === 4) {
+      html += '<div class="domain-tag">II. Domeniul Aplicare și operare • 6 puncte</div>';
+      html += '<h2>Itemul 5 — Scrierea declarațiilor PASCAL</h2>';
+      html += '<p class="subtitle">Scrieți în limbajul PASCAL secvențele declarative și instrucțiunile corespunzătoare cerințelor (3 × 2 p. = 6 p.).</p>';
+      data.i5_q.forEach((qTxt, qIdx) => {
+        html += `<div class="subq-block">
+          <label for="i5_q${qIdx}">${escapeHtml(qTxt)}</label>
+          <textarea id="i5_q${qIdx}" class="code-input" rows="3" placeholder="Scrie codul PASCAL aici...">${escapeHtml(state.answers.i5[qIdx] || "")}</textarea>
+        </div>`;
+      });
+    } else if (idx === 5) {
+      html += '<div class="domain-tag">III. Domeniul Integrare și transfer • 8 puncte</div>';
+      html += '<h2>Itemul 6 — Depistarea și corectarea erorilor</h2>';
+      html += '<p class="subtitle">Programul PASCAL de mai jos conține <strong>4 erori</strong> (sintactice sau semantice). Identificați cele 4 erori și explicați cauza fiecăreia (4 p.), apoi rescrieți programul corectat (4 p.).</p>';
+      html += `<div class="code-box">${escapeHtml(data.i6_code)}</div>`;
+
+      html += '<label style="display:block; font-weight:600; margin-bottom:8px;">a) Cele 4 erori identificate și cauza apariției lor (4 p.):</label>';
+      html += '<div class="err-grid">';
+      for (let k = 0; k < 4; k++) {
+        html += `<div class="err-row">
+          <div class="err-num">${k + 1}</div>
+          <input type="text" id="i6_err${k}" value="${escapeHtml(state.answers.i6_errs[k] || "")}" placeholder="Eroarea ${k + 1} și explicația scurtă..." autocomplete="off" />
+        </div>`;
+      }
+      html += '</div>';
+
+      html += `<div class="subq-block">
+        <label for="i6_prog">b) Programul PASCAL rescris corect (4 p.):</label>
+        <textarea id="i6_prog" class="code-input" rows="9" placeholder="Rescrie aici programul complet și corectat...">${escapeHtml(state.answers.i6_prog || "")}</textarea>
+      </div>`;
+    }
+
+    $("slideContainer").innerHTML = html;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function saveSlideAnswers() {
+    const idx = state.slide;
+    if (idx === 0) {
+      data.i1.forEach((_, qIdx) => {
+        const ch = document.querySelector(`input[name="i1_q${qIdx}"]:checked`);
+        state.answers.i1[qIdx] = ch ? ch.value : "";
+      });
+    } else if (idx === 1) {
+      data.i2.forEach((_, sIdx) => {
+        const el = $(`i2_s${sIdx}`);
+        state.answers.i2[sIdx] = el ? el.value : "";
+      });
+    } else if (idx === 2) {
+      data.i3.forEach((_, eIdx) => {
+        const el = $(`i3_e${eIdx}`);
+        state.answers.i3[eIdx] = el ? el.value.trim() : "";
+      });
+    } else if (idx === 3) {
+      for (let i = 0; i < 3; i++) {
+        const el = $(`i4_q${i}`);
+        state.answers.i4[i] = el ? el.value.trim() : "";
+      }
+    } else if (idx === 4) {
+      for (let i = 0; i < 3; i++) {
+        const el = $(`i5_q${i}`);
+        state.answers.i5[i] = el ? el.value.trim() : "";
+      }
+    } else if (idx === 5) {
+      for (let k = 0; k < 4; k++) {
+        const el = $(`i6_err${k}`);
+        state.answers.i6_errs[k] = el ? el.value.trim() : "";
+      }
+      const pEl = $("i6_prog");
+      state.answers.i6_prog = pEl ? pEl.value.trim() : "";
+    }
+  }
+
+  function checkExpr(raw, itemObj) {
+    const cleaned = String(raw || "").trim();
+    if (!cleaned) return false;
+    if (itemObj.kind === "bool") return itemObj.accept.includes(cleaned.toLowerCase());
+    if (itemObj.kind === "num") return itemObj.accept.includes(cleaned.replace(/\s+/g, ""));
+    return itemObj.accept.includes(cleaned);
+  }
+
+  function showResults() {
+    saveSlideAnswers();
+
+    let s1 = 0, s2 = 0, s3 = 0;
+    let html = "";
+
+    // Item 1 review
+    html += "<h3>Itemul 1 — Alegere multiplă (5 puncte)</h3>";
+    data.i1.forEach((q, idx) => {
+      const userVal = state.answers.i1[idx] || "";
+      const ok = userVal === q.ans;
+      if (ok) s1++;
+      const userTxt = userVal ? `${userVal}) ${q.opts[userVal]}` : "(fără răspuns)";
+      html += `<div class="review-item ${ok ? "ok" : "bad"}">
+        <div><strong>${escapeHtml(q.q)}</strong></div>
+        <div>Răspunsul tău: <strong>${escapeHtml(userTxt)}</strong> ${ok ? "✓ Corect (+1p)" : `✗ Corect: <strong>${q.ans}) ${escapeHtml(q.ansText)}</strong>`}</div>
+        <div class="rev-exp">${escapeHtml(q.exp)}</div>
+      </div>`;
+    });
+
+    // Item 2 review
+    html += "<h3>Itemul 2 — Alegerea tipului de date structurat (5 puncte)</h3>";
+    data.i2.forEach((s, idx) => {
+      const userVal = state.answers.i2[idx] || "";
+      const ok = userVal === s.ans;
+      if (ok) s2++;
+      const userLbl = TYPE_LABELS[userVal] || "(fără răspuns)";
+      const corLbl = TYPE_LABELS[s.ans];
+      html += `<div class="review-item ${ok ? "ok" : "bad"}">
+        <div><strong>${s.num}) ${escapeHtml(s.text)}</strong></div>
+        <div>Răspunsul tău: <strong>${escapeHtml(userLbl)}</strong> ${ok ? "✓ Corect (+1p)" : `✗ Corect: <strong>${escapeHtml(corLbl)}</strong>`}</div>
+        <div class="rev-exp">${escapeHtml(s.exp)}</div>
+      </div>`;
+    });
+
+    // Item 3 review
+    html += "<h3>Itemul 3 — Evaluarea expresiilor PASCAL (6 puncte)</h3>";
+    data.i3.forEach((e, idx) => {
+      const userVal = state.answers.i3[idx] || "";
+      const ok = checkExpr(userVal, e);
+      if (ok) s3++;
+      html += `<div class="review-item ${ok ? "ok" : "bad"}">
+        <div><code>${escapeHtml(e.label)}</code></div>
+        <div>Răspunsul tău: <strong>${escapeHtml(userVal || "(fără răspuns)")}</strong> ${ok ? "✓ Corect (+1p)" : `✗ Corect: <strong>${escapeHtml(e.display)}</strong>`}</div>
+        <div class="rev-exp">${escapeHtml(e.exp)}</div>
+      </div>`;
+    });
+
+    // Item 4 self-check
+    html += "<h3>Itemul 4 — Analiza structurilor de date (6 puncte — autoverificare)</h3>";
+    data.i4_q.forEach((qTxt, idx) => {
+      html += `<div class="review-item open">
+        <div><strong>${escapeHtml(qTxt)}</strong></div>
+        <div class="compare-grid">
+          <div class="compare-box"><strong>Răspunsul tău:</strong>\n${escapeHtml(state.answers.i4[idx] || "(necompletat)")}</div>
+          <div class="compare-box model"><strong>Model de răspuns (2p):</strong>\n${escapeHtml(data.i4_model[idx])}</div>
+        </div>
+      </div>`;
+    });
+
+    // Item 5 self-check
+    html += "<h3>Itemul 5 — Scrierea declarațiilor PASCAL (6 puncte — autoverificare)</h3>";
+    data.i5_q.forEach((qTxt, idx) => {
+      html += `<div class="review-item open">
+        <div><strong>${escapeHtml(qTxt)}</strong></div>
+        <div class="compare-grid">
+          <div class="compare-box mono"><strong>Răspunsul tău:</strong>\n${escapeHtml(state.answers.i5[idx] || "(necompletat)")}</div>
+          <div class="compare-box model mono"><strong>Model de răspuns (2p):</strong>\n${escapeHtml(data.i5_model[idx])}</div>
+        </div>
+      </div>`;
+    });
+
+    // Item 6 self-check
+    html += "<h3>Itemul 6 — Depistarea și corectarea erorilor (8 puncte — autoverificare)</h3>";
+    const userErrs = state.answers.i6_errs.map((t, k) => `${k + 1}. ${t || "(necompletat)"}`).join("\n");
+    html += `<div class="review-item open">
+      <div><strong>a) Cele 4 erori identificate și cauza lor (4 p.):</strong></div>
+      <div class="compare-grid">
+        <div class="compare-box"><strong>Răspunsul tău:</strong>\n${escapeHtml(userErrs)}</div>
+        <div class="compare-box model"><strong>Model din barem:</strong>\n${escapeHtml(data.i6_model_errs.join("\n"))}</div>
+      </div>
+    </div>`;
+    html += `<div class="review-item open">
+      <div><strong>b) Programul PASCAL rescris corect (4 p.):</strong></div>
+      <div class="compare-grid">
+        <div class="compare-box mono"><strong>Răspunsul tău:</strong>\n${escapeHtml(state.answers.i6_prog || "(necompletat)")}</div>
+        <div class="compare-box model mono"><strong>Exemplu corectat acceptat:</strong>\n${escapeHtml(data.i6_model_prog)}</div>
+      </div>
+    </div>`;
+
+    const autoTotal = s1 + s2 + s3;
+    $("resAutoBig").textContent = `${autoTotal} / 16 puncte`;
+    $("resBreakdown").innerHTML = `I1 (Grilă): <strong>${s1}/5p</strong> • I2 (Tipuri): <strong>${s2}/5p</strong> • I3 (Expresii): <strong>${s3}/6p</strong><br/>La evaluarea reală se adaugă punctajul de la I4–I6 (max 20p) → total 36p.`;
+    $("reviewContainer").innerHTML = html;
+
+    $("topWrap").classList.add("hidden");
+    $("screenExam").classList.add("hidden");
+    $("screenResults").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  $("btnStartWarmup").addEventListener("click", () => {
+    initSession();
+    $("screenIntro").classList.add("hidden");
+    $("topWrap").classList.remove("hidden");
+    $("screenExam").classList.remove("hidden");
+    renderSlide();
+  });
+
+  $("btnPrev").addEventListener("click", () => {
+    if (state.slide > 0) {
+      saveSlideAnswers();
+      state.slide--;
+      renderSlide();
+    }
+  });
+
+  $("btnNext").addEventListener("click", () => {
+    if (state.slide < 5) {
+      saveSlideAnswers();
+      state.slide++;
+      renderSlide();
+    } else {
+      showResults();
+    }
+  });
+
+  $("btnBackToEdit").addEventListener("click", () => {
+    $("screenResults").classList.add("hidden");
+    $("topWrap").classList.remove("hidden");
+    $("screenExam").classList.remove("hidden");
+    renderSlide();
+  });
+
+  $("btnRestart").addEventListener("click", () => {
+    initSession();
+    $("screenResults").classList.add("hidden");
+    $("topWrap").classList.remove("hidden");
+    $("screenExam").classList.remove("hidden");
+    renderSlide();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evaluare Sumativă — Informatică (Unitatea 1, Clasele 11-a A / 11-a B)</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-hover: #152b47;
+      --accent: #2563eb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --warn: #92400e;
+      --warn-bg: #fffbeb;
+      --success: #166534;
+      --success-bg: #f0fdf4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .no-select {
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+    }
+    input, textarea, select {
+      user-select: text !important;
+      -webkit-user-select: text !important;
+      font-family: inherit;
+    }
+    .container {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+      padding: 28px 32px;
+      border: 1px solid #e2e8f0;
+    }
+    .badge {
+      display: inline-block;
+      background: #e0ecff;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.4px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      color: var(--primary);
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      color: var(--primary);
+    }
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .rules-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
+    .rules-box strong { color: var(--primary); }
+    .rules-box ul { margin: 8px 0 0; padding-left: 20px; }
+    .rules-box li { margin-bottom: 4px; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    label {
+      font-weight: 600;
+      font-size: 14px;
+      color: #1e293b;
+    }
+    input[type="text"], input[type="password"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    textarea.code-input {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 13.5px;
+      background: #fcfdff;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 11px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.05s;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-success { background: #15803d; }
+    .btn-success:hover { background: #166534; }
+    .btn-secondary { background: #475569; }
+    .btn-secondary:hover { background: #334155; }
+    .actions-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      gap: 12px;
+    }
+    .alert {
+      padding: 12px 15px;
+      border-radius: 9px;
+      font-size: 14px;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .alert.show { display: block; }
+    .alert-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
+    .alert-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #fde68a; }
+    .alert-success { background: var(--success-bg); color: var(--success); border: 1px solid #bbf7d0; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    }
+    .topbar-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+    .pill {
+      background: rgba(255,255,255,0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .pill.timer {
+      background: #0f172a;
+      font-family: Consolas, monospace;
+      font-size: 15px;
+      padding: 5px 12px;
+    }
+    .pill.timer.low { background: #dc2626; }
+    .progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: #cbd5e1;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #2563eb;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .domain-tag {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #1e3a5f;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      margin: 12px 0 18px;
+      border: 1px solid #334155;
+      line-height: 1.5;
+    }
+    .mcq-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .mcq-q {
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 14.5px;
+    }
+    .mcq-opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .mcq-opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 9px 12px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.12s;
+    }
+    .mcq-opt:hover { border-color: var(--accent); background: #eff6ff; }
+    .mcq-opt input { width: auto; margin: 0; accent-color: var(--accent); }
+
+    .sit-row {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      align-items: center;
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .sit-text {
+      font-size: 14.2px;
+      color: #0f172a;
+    }
+
+    .expr-row {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      align-items: center;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+    .expr-lbl {
+      font-family: Consolas, monospace;
+      font-size: 13.8px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .subq-block {
+      margin-bottom: 16px;
+    }
+    .subq-block label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14.5px;
+    }
+    .err-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .err-row {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+    .err-num {
+      font-weight: 700;
+      color: var(--primary);
+      text-align: center;
+      background: #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 0;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .overlay.show { display: flex; }
+    .overlay-box {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 520px;
+      width: 100%;
+      padding: 28px;
+      text-align: center;
+      border-top: 6px solid #dc2626;
+    }
+    .overlay-box h2 { color: #b91c1c; margin-bottom: 10px; }
+    .countdown-big {
+      font-size: 36px;
+      font-weight: 800;
+      color: #dc2626;
+      margin: 12px 0;
+      font-family: Consolas, monospace;
+    }
+
+    .hidden { display: none !important; }
+    .hint-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    @media (max-width: 720px) {
+      .form-grid, .mcq-opts, .expr-row, .sit-row { grid-template-columns: 1fr; }
+      .card { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body class="no-select">
+
+  <div id="examTopbar" class="hidden">
+    <div class="topbar">
+      <div class="topbar-meta">
+        <span class="pill" id="tbStudent">—</span>
+        <span class="pill" id="tbClass">—</span>
+        <span class="pill" id="tbVariant">Varianta —</span>
+        <span class="pill" id="tbStep">Item 1 / 6</span>
+      </div>
+      <div class="topbar-meta">
+        <span class="pill" id="tbWarn">Abateri: 0 / 2</span>
+        <span class="pill timer" id="tbTimer">45:00</span>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div id="screenLogin" class="container">
+    <div class="card">
+      <div class="badge">Informatică • Clasele 11-a A și 11-a B • Profesor: Sergentu Adrian</div>
+      <h1>Evaluare Sumativă — Unitatea 1: Tipuri de date structurate în limbajul PASCAL</h1>
+      <p class="subtitle">Limbajul <strong>PASCAL</strong> • Punctaj maxim: <strong>36 puncte</strong> (16p corectare automată + 20p verificare manuală) • Timp de lucru: <strong>45 minute</strong>.</p>
+
+      <div id="demoBanner" class="alert alert-warn">
+        <strong>Mod probă locală (DEMO):</strong> Linkul Google Apps Script (<code>/exec</code>) nu este încă configurat în fișier. Testul poate fi parcurs complet și va afișa rezultatul pe ecran, dar nu va trimite încă date în Google Sheets.
+      </div>
+
+      <div class="rules-box">
+        <strong>Regulile evaluării electronice:</strong>
+        <ul>
+          <li>Fiecare elev primește o <strong>combinație unică de sarcini</strong>, generată aleatoriu și independent pentru fiecare item din banca de variante.</li>
+          <li>Itemii apar <strong>pe rând (un singur item pe ecran)</strong>, în modul ecran complet (Fullscreen).</li>
+          <li>Navigarea este <strong>într-un singur sens</strong>: după trecerea la itemul următor nu se mai poate reveni.</li>
+          <li>Copierea, lipirea (<code>Ctrl+C</code> / <code>Ctrl+V</code>), click dreapta și selecția enunțurilor sunt dezactivate.</li>
+          <li>La <strong>prima părăsire</strong> a ferestrei primești un avertisment de 5 secunde; la <strong>a doua ieșire</strong> testul este <strong>anulat automat</strong> și trimis profesorului.</li>
+          <li>Fiecare elev are dreptul la <strong>o singură intrare</strong>, verificată direct pe server.</li>
+        </ul>
+      </div>
+
+      <div id="loginError" class="alert alert-danger"></div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="selectClass">Clasa</label>
+          <select id="selectClass">
+            <option value="">— Selectează clasa —</option>
+            <option value="11-a A">Clasa a 11-a A</option>
+            <option value="11-a B">Clasa a 11-a B</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="selectStudent">Nume, Prenume (conform catalogului)</label>
+          <select id="selectStudent" disabled>
+            <option value="">— Alege mai întâi clasa —</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="inputPin">Cod PIN individual (4 cifre)</label>
+          <input type="text" id="inputPin" maxlength="4" placeholder="Introdu PIN-ul tău" autocomplete="off" />
+        </div>
+
+        <div class="form-group">
+          <label for="inputPass">Parola testului</label>
+          <input type="password" id="inputPass" placeholder="Comunicată de profesor" autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="actions-row" style="justify-content: flex-end; border-top: none; margin-top: 8px; padding-top: 0;">
+        <button id="btnStart" class="btn">Începe evaluarea →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screenExam" class="container hidden">
+    <div class="card">
+      <div id="slideContainer"></div>
+
+      <div id="slideError" class="alert alert-warn" style="margin-top:14px;"></div>
+
+      <div class="actions-row">
+        <span class="hint-note" id="slideHint">Verifică atent răspunsurile înainte de a trece mai departe. Nu vei putea reveni.</span>
+        <button id="btnNext" class="btn">Itemul următor →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screenFinish" class="container hidden">
+    <div class="card" style="text-align: center;">
+      <div class="badge" id="finBadge">Evaluare finalizată</div>
+      <h1 id="finTitle">Lucrarea a fost trimisă!</h1>
+      <p class="subtitle" id="finMessage">Răspunsurile tale au fost înregistrate cu succes.</p>
+
+      <div id="finSummary" class="rules-box" style="text-align: left; max-width: 640px; margin: 18px auto;"></div>
+
+      <div id="finErrorBox" class="alert alert-danger" style="text-align: left; max-width: 640px; margin: 14px auto;"></div>
+
+      <div id="finBackupWrap" class="hidden" style="margin-top: 16px;">
+        <button id="btnRetrySend" class="btn">Încearcă din nou trimiterea</button>
+        <button id="btnDownloadBackup" class="btn btn-secondary" style="margin-left: 8px;">Descarcă fișierul de rezervă (.txt)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="warnOverlay" class="overlay">
+    <div class="overlay-box">
+      <h2>Avertisment — Părăsire fereastră detectată!</h2>
+      <p>Ai părăsit fereastra evaluării sau modul ecran complet (<strong>abaterea 1 din 2</strong>).</p>
+      <p>La următoarea ieșire, testul va fi <strong>anulat automat</strong> și transmis profesorului cu mențiunea „Anulat (2 ieșiri)”.</p>
+      <div class="countdown-big" id="warnCountdown">5</div>
+      <button id="btnResumeExam" class="btn" disabled>Revino la evaluare</button>
+    </div>
+  </div>
+
+<script>
+(function() {
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwhOZCsDRwjazsU5nq4aPQdRgY8c-Vezx4bg30kMQGkROpU4MwdsdND2p0vTcLpcaGI/exec";
+  const TEST_PASSWORD = "STRUCT2026";
+  const DURATION_SECONDS = 45 * 60;
+  const IS_DEMO = !SCRIPT_URL || SCRIPT_URL === "PASTE_URL_EXEC_AICI";
+
+  const ROSTERS = {"11-a A": [{"nume": "TEST PROFESOR (Probă)", "pin": "0000"}, {"nume": "AXENTII FELICIA", "pin": "1142"}, {"nume": "BERDIANU ADELINA", "pin": "1285"}, {"nume": "CALDARE CRISTIAN", "pin": "1364"}, {"nume": "CĂPĂȚÎNĂ VICTORIA", "pin": "1493"}, {"nume": "CEBAN LAURENȚIU", "pin": "1527"}, {"nume": "CECATI NICOLE", "pin": "1678"}, {"nume": "CIOBANU IANA", "pin": "1736"}, {"nume": "CIUTILEU DUMITRIȚA", "pin": "1854"}, {"nume": "CORLĂTEANU NATALIA", "pin": "1941"}, {"nume": "COTRUȚĂ ANDREEA", "pin": "2068"}, {"nume": "DANILOV NICA", "pin": "2153"}, {"nume": "DRANGA VALERIA", "pin": "2297"}, {"nume": "GREIȚER DARIA", "pin": "2346"}, {"nume": "GRIGORAȘ IULIAN", "pin": "2482"}, {"nume": "JOSU DANIELA", "pin": "2519"}, {"nume": "LEANCĂ BOGDAN", "pin": "2674"}, {"nume": "LUȚIC VALERIA", "pin": "2738"}, {"nume": "PLEȘCA IULIAN", "pin": "2865"}, {"nume": "POPUȘOI GABRIEL", "pin": "2914"}, {"nume": "ROSTEA ANASTASIA", "pin": "3057"}, {"nume": "ROȘCA VALERIA", "pin": "3182"}, {"nume": "ȘALARU DANIEL", "pin": "3249"}, {"nume": "ȚIPORDEI CAPITOLINA", "pin": "3376"}], "11-a B": [{"nume": "TEST PROFESOR (Probă)", "pin": "0000"}, {"nume": "ANDRIEȘ CONSTANTIN", "pin": "4128"}, {"nume": "ANDRONACHI LOREDANA", "pin": "4263"}, {"nume": "BATÎRU VALENTINA", "pin": "4395"}, {"nume": "CASIAN ANIMAISA", "pin": "4417"}, {"nume": "CEAICA SOFIA", "pin": "4582"}, {"nume": "CEREȘ ARINA", "pin": "4639"}, {"nume": "CERNOV ADELINA", "pin": "4751"}, {"nume": "CIOBANU ANASTASIA", "pin": "4826"}, {"nume": "CUCULESCU VERONICA", "pin": "4974"}, {"nume": "CUZUIOC DANIEL", "pin": "5038"}, {"nume": "DAMASCHIN CRISTIAN", "pin": "5169"}, {"nume": "DÎNGA PATRICIA", "pin": "5241"}, {"nume": "DOBROVICEANU ANDRIANA", "pin": "5387"}, {"nume": "GARABA IULIAN", "pin": "5492"}, {"nume": "GHERGANOV NICOLETA", "pin": "5516"}, {"nume": "GUȘILIC EMIL", "pin": "5648"}, {"nume": "GUȘILIC EMMA", "pin": "5793"}, {"nume": "JALBA DAN", "pin": "5824"}, {"nume": "NEBUNELEA NICOLETA", "pin": "5961"}, {"nume": "PANCIUC ELENA", "pin": "6047"}, {"nume": "PRISĂCARU DANIELA", "pin": "6185"}, {"nume": "PROHNIȚCHI SABINA", "pin": "6234"}, {"nume": "RUSU ECATERINA", "pin": "6379"}, {"nume": "SANDU DANIEL", "pin": "6452"}, {"nume": "STOIAN VALERIA", "pin": "6518"}, {"nume": "ZMEU MIHAELA", "pin": "6683"}]};
+  const VARIANTS = [{"id": 1, "name": "Varianta 1", "i1": [{"q": "1) În definiția de tablou type T = array [T1] of T2;, tipul indicelui T1 trebuie să fie în mod obligatoriu:", "short": "Indice tablou", "opts": {"a": "tip real", "b": "tip ordinal", "c": "tip fișier", "d": "tip articol"}, "ans": "b"}, {"q": "2) Funcția predefinită din limbajul PASCAL care returnează lungimea curentă a unui șir de tip string este:", "short": "Funcția length", "opts": {"a": "ord", "b": "eof", "c": "length", "d": "size"}, "ans": "c"}, {"q": "3) Componentele unui tip de date articol (record) în limbajul PASCAL se numesc:", "short": "Câmpuri record", "opts": {"a": "indici", "b": "câmpuri", "c": "lexeme", "d": "constante"}, "ans": "b"}, {"q": "4) În limbajul PASCAL, operația de intersecție a două mulțimi A și B se notează prin simbolul:", "short": "Intersecție mulțimi", "opts": {"a": "+", "b": "-", "c": "*", "d": "in"}, "ans": "c"}, {"q": "5) Procedura PASCAL care creează un fișier vid și îl pregătește pentru scriere este:", "short": "Procedura rewrite", "opts": {"a": "reset(f)", "b": "rewrite(f)", "c": "close(f)", "d": "read(f, v)"}, "ans": "b"}], "i2": [{"text": "Consumul zilnic de energie electrică (în kWh) al unei gospodării pe parcursul celor 31 de zile ale lunii", "short": "Consum 31 zile", "ans": "tablou"}, {"text": "Numele și prenumele complet al unui elev (de exemplu 'Munteanu Ion')", "short": "Nume elev", "ans": "sir"}, {"text": "Datele unei cărți din bibliotecă: titlul (text), autorul (text) și anul ediției (număr întreg)", "short": "Date carte", "ans": "articol"}, {"text": "Colecția literelor vocale mari ale alfabetului latin (['A', 'E', 'I', 'O', 'U'])", "short": "Vocale mari", "ans": "multime"}, {"text": "Păstrarea permanentă pe disc extern a rezultatelor examenului după închiderea programului", "short": "Stocare pe disc", "ans": "fisier"}], "i3": [{"label": "a) Numărul total de componente ale tabloului  var M: array [1..3, 1..4] of real;  =", "expr": "array [1..3,1..4]", "accept": ["12"], "kind": "num", "display": "12"}, {"label": "b) Pentru S1 := 'Liceu'; S2 := '11';  valoarea  length(S1 + ' ' + S2)  =", "expr": "length('Liceu'+' '+'11')", "accept": ["8"], "kind": "num", "display": "8"}, {"label": "c) Rezultatul comparației  'AC' < 'BA'  =", "expr": "'AC' < 'BA'", "accept": ["true"], "kind": "bool", "display": "true"}, {"label": "d) Rezultatul expresiei  4 in ([1..5] * [4..8])  =", "expr": "4 in ([1..5]*[4..8])", "accept": ["true"], "kind": "bool", "display": "true"}, {"label": "e) Numărul total de valori (submulțimi) ale tipului  type T = set of 'A'..'C';  =", "expr": "|set of 'A'..'C'|", "accept": ["8"], "kind": "num", "display": "8"}, {"label": "f) Pentru var E: record T, P: real; end; cu E.T := 8; E.P := 10;  valoarea (E.T + E.P) / 2  =", "expr": "(E.T+E.P)/2", "accept": ["9", "9.0", "9,0"], "kind": "num", "display": "9"}], "i4_code": "type Elev = record\n       Nume : string[25];\n       Clasa : 10..12;\n       NotaMedie : real;\n     end;\n     ListaElevi = array [1..30] of Elev;\n     FisierElevi = file of Elev;\nvar  LE : ListaElevi;   E : Elev;   FE : FisierElevi;", "i4_q": ["a) Precizați tipul indicilor și tipul componentelor pentru tabloul ListaElevi, precum și tipul de bază al fișierului FE:", "b) Scrieți notația PASCAL pentru câmpul NotaMedie al celui de-al 5-lea elev din tabloul LE și instrucțiunea care copiază datele primului elev din LE în variabila E:", "c) Scrieți cele 4 apeluri de proceduri PASCAL (în ordinea corectă) pentru a asocia fișierul FE cu 'ELEVI.DAT', a-l deschide pentru scriere, a scrie variabila E și a-l închide:"], "i5_q": ["a) Definiți tipul articol Carte cu câmpurile Titlu (șir de caractere), Autor (șir de caractere) și An (întreg), apoi declarați variabila C de tip Carte.", "b) Definiți tipul tablou unidimensional Note cu 10 componente reale (indici 1..10) și declarați variabila v de tip Note.", "c) Definiți tipul mulțime MultimeCifre pe baza subdomeniului 0..9, declarați variabilele A, B, R de acest tip și scrieți instrucțiunea care memorează în R reuniunea mulțimilor A și B."], "i6_code": "Program StructV1;\ntype Tab = array [1.5..5.5] of integer;\n     Mult = set of real;\n     Fis = file of integer;\nvar  F1, F2 : Fis;\n     r : real;\nbegin\n  assign(F1, 'DATE.DAT');\n  rewrite(F1);\n  r := 7.5;\n  write(F1, r);\n  F2 := F1;\n  close(F1);\nend."}, {"id": 2, "name": "Varianta 2", "i1": [{"q": "1) Două variabile A și B de același tip tablou pot apărea în instrucțiunea A := B;, ceea ce are ca efect:", "short": "Atribuire tablouri", "opts": {"a": "eroare de compilare", "b": "copierea tuturor componentelor din B în A", "c": "adunarea elementelor", "d": "golirea tabloului B"}, "ans": "b"}, {"q": "2) Lungimea maximă implicită a unei variabile declarate cu tipul string (fără parametrul nmax) în Turbo Pascal este:", "short": "Lungime implicită string", "opts": {"a": "16 caractere", "b": "128 caractere", "c": "255 caractere", "d": "1024 caractere"}, "ans": "c"}, {"q": "3) În limbajul PASCAL, spre deosebire de componentele unui tablou, câmpurile unui articol (record):", "short": "Tipuri câmpuri record", "opts": {"a": "trebuie să fie toate întregi", "b": "pot avea tipuri de date diferite", "c": "nu pot fi modificate", "d": "se accesează cu paranteze pătrate"}, "ans": "b"}, {"q": "4) Ce reprezintă notația [] în cazul tipului de date mulțime (set) în limbajul PASCAL?", "short": "Mulțimea vidă []", "opts": {"a": "un tablou vid", "b": "mulțimea vidă", "c": "sfârșitul de fișier", "d": "un comentariu"}, "ans": "b"}, {"q": "5) Ce semnifică elementul special EOF în structura unui fișier PASCAL?", "short": "Semnificație EOF", "opts": {"a": "sfârșitul unei linii", "b": "începutul fișierului", "c": "sfârșitul de fișier (End Of File)", "d": "o eroare de citire"}, "ans": "c"}], "i2": [{"text": "Temperaturile măsurate din oră în oră pe parcursul celor 24 de ore ale unei zile", "short": "Temperaturi 24h", "ans": "tablou"}, {"text": "O propoziție citită de la tastatură pentru a număra spațiile din componența ei", "short": "Propoziție", "ans": "sir"}, {"text": "Datele unui automobil dintr-un salon auto: marca (text), anul fabricației (întreg) și prețul (real)", "short": "Date automobil", "ans": "articol"}, {"text": "Zilele săptămânii în care un cerc sportiv are antrenamente ([L, Mi, V])", "short": "Zile antrenamente", "ans": "multime"}, {"text": "Salvarea pe memorie externă a listei de produse ale unui magazin pentru utilizare ulterioară", "short": "Lista produse pe disc", "ans": "fisier"}], "i3": [{"label": "a) Numărul total de componente ale tabloului  var T: array [1..2, 1..5] of integer;  =", "expr": "array [1..2,1..5]", "accept": ["10"], "kind": "num", "display": "10"}, {"label": "b) Pentru S1 := 'Cod'; S2 := 'Pascal';  valoarea  length(S1 + S2)  =", "expr": "length('Cod'+'Pascal')", "accept": ["9"], "kind": "num", "display": "9"}, {"label": "c) Rezultatul comparației  'BAAAA' < 'AAAAA'  =", "expr": "'BAAAA' < 'AAAAA'", "accept": ["false"], "kind": "bool", "display": "false"}, {"label": "d) Rezultatul expresiei  6 in ([1..5] + [6, 8])  =", "expr": "6 in ([1..5]+[6,8])", "accept": ["true"], "kind": "bool", "display": "true"}, {"label": "e) Numărul total de valori (submulțimi) ale tipului  type T = set of 1..4;  =", "expr": "|set of 1..4|", "accept": ["16"], "kind": "num", "display": "16"}, {"label": "f) Pentru var P: record Cant: integer; Pret: real; end; cu P.Cant := 4; P.Pret := 15;  valoarea P.Cant * P.Pret  =", "expr": "P.Cant*P.Pret", "accept": ["60", "60.0", "60,0"], "kind": "num", "display": "60"}], "i4_code": "type Produs = record\n       Denumire : string[30];\n       Cantitate : integer;\n       Pret : real;\n     end;\n     Stoc = array [1..50] of Produs;\n     FisierStoc = file of Produs;\nvar  S : Stoc;   P : Produs;   FS : FisierStoc;", "i4_q": ["a) Precizați tipul indicilor și tipul componentelor pentru tabloul Stoc, precum și tipul de bază al fișierului FS:", "b) Scrieți notația PASCAL pentru câmpul Pret al celui de-al 10-lea produs din tabloul S și instrucțiunea care atribuie componentei S[2] valorile variabilei P:", "c) Scrieți cele 4 apeluri de proceduri PASCAL (în ordinea corectă) pentru a asocia fișierul FS cu 'STOC.DAT', a-l deschide pentru citire, a citi o componentă în P și a-l închide:"], "i5_q": ["a) Definiți tipul articol Automobil cu câmpurile Marca (șir de caractere), An (întreg) și Pret (real), apoi declarați variabila Auto de tip Automobil.", "b) Definiți tipul tablou bidimensional Matrice cu 3 linii și 4 coloane de numere întregi și declarați variabila M de tip Matrice.", "c) Definiți tipul mulțime MultimeLitere pe baza subdomeniului 'A'..'F', declarați variabilele A, B, R de acest tip și scrieți instrucțiunea care memorează în R intersecția mulțimilor A și B."], "i6_code": "Program StructV2;\ntype Nume = packed array [1..5] of char;\n     Mult = set of integer;\n     Fis = file of text;\nvar  S : Nume;\n     F : text;\nbegin\n  S := 'Ion';\n  assign(F, 'TEXT.TXT');\n  reset(F);\n  writeln(F, 100);\n  close(F);\nend."}, {"id": 3, "name": "Varianta 3", "i1": [{"q": "1) Datele formate prin agregarea (unirea într-un tot) a mai multor date simple se numesc:", "short": "Def. date structurate", "opts": {"a": "date ordinale", "b": "date structurate", "c": "constante simbolice", "d": "operatori"}, "ans": "b"}, {"q": "2) Operația de concatenare (alipire) a două șiruri de tip string în limbajul PASCAL se notează prin:", "short": "Concatenare string", "opts": {"a": "*", "b": "+", "c": "and", "d": ".."}, "ans": "b"}, {"q": "3) În prezența declarației var P: record x, y: real; end;, cum se accesează corect câmpul x al variabilei P?", "short": "Acces câmp record", "opts": {"a": "P[x]", "b": "x.P", "c": "P.x", "d": "P->x"}, "ans": "c"}, {"q": "4) Ce operator relațional verifică dacă un element c aparține unei mulțimi M în limbajul PASCAL?", "short": "Operator apartenență in", "opts": {"a": "=", "b": "in", "c": "*", "d": "of"}, "ans": "b"}, {"q": "5) Procedura PASCAL utilizată pentru a asocia o variabilă fișier f cu numele unui fișier extern 'DATE.TXT' este:", "short": "Procedura assign", "opts": {"a": "reset", "b": "open", "c": "assign", "d": "close"}, "ans": "c"}], "i2": [{"text": "Notele a 20 de elevi la o lucrare de control, păstrate într-o listă numerică indexată de la 1 la 20", "short": "Note 20 elevi", "ans": "tablou"}, {"text": "Denumirea localității de domiciliu a unei persoane (de exemplu 'Cimislia')", "short": "Localitate", "ans": "sir"}, {"text": "Datele unui punct în spațiu definite prin coordonatele x, y, z reunite sub un singur nume", "short": "Punct în spațiu", "ans": "articol"}, {"text": "Mulțimea cifrelor pare (['0', '2', '4', '6', '8']) folosită pentru verificări cu operatorul in", "short": "Cifre pare", "ans": "multime"}, {"text": "Jurnalul de text LOG.TXT stocat pe disc, organizat pe linii terminate prin marcajul EOL", "short": "Jurnal LOG.TXT", "ans": "fisier"}], "i3": [{"label": "a) Numărul total de componente ale tabloului  var A: array [1..4, 1..4] of boolean;  =", "expr": "array [1..4,1..4]", "accept": ["16"], "kind": "num", "display": "16"}, {"label": "b) Pentru S1 := 'Data'; S2 := '2026';  valoarea  length(S1 + '-' + S2)  =", "expr": "length('Data'+'-'+'2026')", "accept": ["9"], "kind": "num", "display": "9"}, {"label": "c) Rezultatul comparației  'CCCCD' > 'CCCCA'  =", "expr": "'CCCCD' > 'CCCCA'", "accept": ["true"], "kind": "bool", "display": "true"}, {"label": "d) Rezultatul expresiei  3 in ([1..6] - [2, 3, 4])  =", "expr": "3 in ([1..6]-[2,3,4])", "accept": ["false"], "kind": "bool", "display": "false"}, {"label": "e) Numărul total de valori (submulțimi) ale tipului  type T = set of (Rosu, Galben, Verde);  =", "expr": "|set of (R,G,V)|", "accept": ["8"], "kind": "num", "display": "8"}, {"label": "f) Pentru var R: record a, b: integer; end; cu R.a := 6; R.b := 4;  valoarea 2 * (R.a + R.b)  =", "expr": "2*(R.a+R.b)", "accept": ["20"], "kind": "num", "display": "20"}], "i4_code": "type Persoana = record\n       NumePrenume : string[40];\n       AnNastere : integer;\n       Inaltime : real;\n     end;\n     Grup = array [1..25] of Persoana;\n     FisierPers = file of Persoana;\nvar  G : Grup;   P : Persoana;   FP : FisierPers;", "i4_q": ["a) Precizați tipul indicilor și tipul componentelor pentru tabloul Grup, precum și tipul de bază al fișierului FP:", "b) Scrieți notația PASCAL pentru câmpul AnNastere al celei de-a 3-a persoane din tabloul G și instrucțiunea care copiază datele ultimei persoane (G[25]) în variabila P:", "c) Scrieți cele 4 apeluri de proceduri PASCAL (în ordinea corectă) pentru a asocia fișierul FP cu 'PERS.DAT', a-l deschide pentru scriere, a scrie variabila P și a-l închide:"], "i5_q": ["a) Definiți tipul articol Film cu câmpurile Titlu (șir de caractere), Gen (șir de caractere) și Durata (întreg), apoi declarați variabila F de tip Film.", "b) Definiți tipul tablou unidimensional VenitZilnic indexat pe subdomeniul 1..7 cu componente reale și declarați variabila V de tip VenitZilnic.", "c) Definiți tipul mulțime MultimeNote pe baza subdomeniului 1..10, declarați variabilele A, B, R de acest tip și scrieți instrucțiunea care memorează în R diferența mulțimilor A și B (A - B)."], "i6_code": "Program StructV3;\ntype Lista = array [1.0..10.0] of integer;\n     Mult = set of 1..10;\n     Fis = file of integer;\nvar  M : Mult;\n     F1, F2 : Fis;\nbegin\n  M := [2, 4, 6];\n  writeln(M[1]);\n  assign(F1, 'NUM.DAT');\n  reset(F1);\n  write(F1, 10);\n  F2 := F1;\n  close(F1);\nend."}, {"id": 4, "name": "Varianta 4", "i1": [{"q": "1) Într-un tablou bidimensional var M: array [1..3, 1..4] of integer;, notația M[2, 3] desemnează componenta din:", "short": "Indice tablou 2D", "opts": {"a": "linia 3, coloana 2", "b": "linia 2, coloana 3", "c": "linia 2, coloana 4", "d": "diagonala principală"}, "ans": "b"}, {"q": "2) Care este diferența principală dintre packed array [1..10] of char și string[10] în PASCAL?", "short": "packed array vs string", "opts": {"a": "string nu permite comparări", "b": "packed array are lungime fixă, iar string are lungime variabilă", "c": "string stochează doar cifre", "d": "nu există nicio diferență"}, "ans": "b"}, {"q": "3) Ce cuvânt-cheie marchează începutul definiției unui tip de date articol în limbajul PASCAL?", "short": "Cuvânt-cheie record", "opts": {"a": "array", "b": "set", "c": "record", "d": "struct"}, "ans": "c"}, {"q": "4) Dacă tipul de bază al unei mulțimi are n valori distincte, numărul total de valori ale tipului mulțime este:", "short": "Număr valori set (2^n)", "opts": {"a": "n * n", "b": "2 * n", "c": "2^n", "d": "n + 1"}, "ans": "c"}, {"q": "5) Ce funcție booleană din PASCAL semnalează atingerea sfârșitului unei linii într-un fișier de tip text?", "short": "Funcția eoln", "opts": {"a": "eof(f)", "b": "eoln(f)", "c": "length(f)", "d": "ord(f)"}, "ans": "b"}], "i2": [{"text": "Tabelul cu notele unui elev pe 3 semestre și 4 discipline (3 linii × 4 coloane)", "short": "Tabel 3x4 note", "ans": "tablou"}, {"text": "Parola introdusă de un utilizator sub forma unei succesiuni de caractere", "short": "Parola utilizator", "ans": "sir"}, {"text": "Datele unui angajat: numele (text), funcția (text), salariul (real) și vechimea (întreg)", "short": "Date angajat", "ans": "articol"}, {"text": "Mulțimea operatorilor aritmetici (['+', '-', '*', '/']) pentru verificarea unui caracter citit", "short": "Operatori aritmetici", "ans": "multime"}, {"text": "Baza de date externă 'CATALOG.DAT' salvată pe disc pentru a fi citită ulterior de alt program", "short": "CATALOG.DAT", "ans": "fisier"}], "i3": [{"label": "a) Numărul total de componente ale tabloului  var B: array [1..5, 1..3] of char;  =", "expr": "array [1..5,1..3]", "accept": ["15"], "kind": "num", "display": "15"}, {"label": "b) Pentru S1 := 'Clasa'; S2 := 'XI';  valoarea  length(S1 + ' ' + S2)  =", "expr": "length('Clasa'+' '+'XI')", "accept": ["8"], "kind": "num", "display": "8"}, {"label": "c) Rezultatul comparației  'A' = 'a'  =", "expr": "'A' = 'a'", "accept": ["false"], "kind": "bool", "display": "false"}, {"label": "d) Rezultatul expresiei  7 in ([2, 4, 6] + [5..8])  =", "expr": "7 in ([2,4,6]+[5..8])", "accept": ["true"], "kind": "bool", "display": "true"}, {"label": "e) Numărul total de valori (submulțimi) ale tipului  type T = set of '1'..'2';  =", "expr": "|set of '1'..'2'|", "accept": ["4"], "kind": "num", "display": "4"}, {"label": "f) Pentru var T: record x, y: integer; end; cu T.x := 12; T.y := 5;  valoarea T.x - T.y  =", "expr": "T.x - T.y", "accept": ["7"], "kind": "num", "display": "7"}], "i4_code": "type Sportiv = record\n       Nume : string[30];\n       Varsta : 14..35;\n       Punctaj : real;\n     end;\n     Echipa = array [1..15] of Sportiv;\n     FisierSportivi = file of Sportiv;\nvar  EC : Echipa;   SP : Sportiv;   FS : FisierSportivi;", "i4_q": ["a) Precizați tipul indicilor și tipul componentelor pentru tabloul Echipa, precum și tipul de bază al fișierului FS:", "b) Scrieți notația PASCAL pentru câmpul Punctaj al celui de-al 4-lea sportiv din tabloul EC și instrucțiunea care atribuie componentei EC[1] valorile variabilei SP:", "c) Scrieți cele 4 apeluri de proceduri PASCAL (în ordinea corectă) pentru a asocia fișierul FS cu 'ECHIPA.DAT', a-l deschide pentru citire, a citi o componentă în SP și a-l închide:"], "i5_q": ["a) Definiți tipul articol Punct cu câmpurile x, y (reale) și Eticheta (caracter — char), apoi declarați variabila P de tip Punct.", "b) Definiți tipul tablou bidimensional Orar cu 5 linii și 6 coloane de tip string și declarați variabila O de tip Orar.", "c) Definiți tipul enumerare Zi = (L, Ma, Mi, J, V, S, D), tipul mulțime MultimeZile pe baza lui Zi, declarați variabila A de tip MultimeZile și scrieți instrucțiunea care afișează 'Da' dacă L aparține lui A."], "i6_code": "Program StructV4;\ntype SirFix = packed array [1..4] of char;\n     Mult = set of real;\n     Fis = file of integer;\nvar  S : SirFix;\n     F1, F2 : Fis;\n     r : real;\nbegin\n  S := 'Informatica';\n  assign(F1, 'INT.DAT');\n  rewrite(F1);\n  r := 9.2;\n  write(F1, r);\n  F2 := F1;\n  close(F1);\nend."}, {"id": 5, "name": "Varianta 5", "i1": [{"q": "1) Componentele unui tablou (array) în limbajul PASCAL au proprietatea esențială că:", "short": "Omogenitate tablou", "opts": {"a": "au tipuri de date diferite", "b": "sunt toate de același tip de bază", "c": "nu au indici", "d": "există doar în fișiere"}, "ans": "b"}, {"q": "2) Pentru șirul de caractere S := 'Informatica';, expresia S[1] returnează:", "short": "Acces caracter S[1]", "opts": {"a": "întregul șir", "b": "lungimea șirului", "c": "primul caracter 'I'", "d": "ultimul caracter 'a'"}, "ans": "c"}, {"q": "3) În limbajul PASCAL, un câmp al unui articol (record) poate avea la rândul său tipul record (tipuri imbricate)?", "short": "Articole imbricate", "opts": {"a": "da, tipul unui câmp poate fi arbitrar, inclusiv record", "b": "nu, câmpurile pot fi doar integer sau real", "c": "doar în fișiere text", "d": "doar la șiruri de lungime fixă"}, "ans": "a"}, {"q": "4) Care dintre următoarele operații NU este permisă asupra unei variabile M de tip mulțime (set)?", "short": "Restricție mulțime M[1]", "opts": {"a": "verificarea x in M", "b": "reuniunea M + [1, 2]", "c": "referirea directă a unui element prin M[1]", "d": "verificarea M = []"}, "ans": "c"}, {"q": "5) Care este diferența principală dintre un fișier de tip text și unul de tip file of char în PASCAL?", "short": "text vs file of char", "opts": {"a": "text nu poate fi citit", "b": "text este divizat în linii prin elemente EOL, iar file of char nu include EOL", "c": "file of char nu are EOF", "d": "text nu folosește assign"}, "ans": "b"}], "i2": [{"text": "Vectorul cu distanțele dintre 12 orașe reținute sub un singur nume cu indici de la 1 la 12", "short": "Distanțe 12 orașe", "ans": "tablou"}, {"text": "Un cuvânt introdus de utilizator pentru a verifica dacă este palindrom", "short": "Cuvânt palindrom", "ans": "sir"}, {"text": "Datele unui pasager aerian: numele (text), numărul cursei (text) și numărul locului (întreg)", "short": "Date pasager", "ans": "articol"}, {"text": "Mulțimea notelor de promovare ([5..10]) utilizată pentru testarea apartenenței cu in", "short": "Note promovare", "ans": "multime"}, {"text": "Stocarea rezultatelor unui program în 'REZULTAT.TXT' pe discul extern al calculatorului", "short": "REZULTAT.TXT", "ans": "fisier"}], "i3": [{"label": "a) Numărul total de componente ale tabloului  var M: array [1..3, 1..6] of real;  =", "expr": "array [1..3,1..6]", "accept": ["18"], "kind": "num", "display": "18"}, {"label": "b) Pentru S1 := 'Test'; S2 := 'U1';  valoarea  length(S1 + '_' + S2)  =", "expr": "length('Test'+'_'+'U1')", "accept": ["7"], "kind": "num", "display": "7"}, {"label": "c) Rezultatul comparației  'BB' > 'AA'  =", "expr": "'BB' > 'AA'", "accept": ["true"], "kind": "bool", "display": "true"}, {"label": "d) Rezultatul expresiei  2 in ([1..4] - [1, 2])  =", "expr": "2 in ([1..4]-[1,2])", "accept": ["false"], "kind": "bool", "display": "false"}, {"label": "e) Numărul total de valori (submulțimi) ale tipului  type T = set of 1..3;  =", "expr": "|set of 1..3|", "accept": ["8"], "kind": "num", "display": "8"}, {"label": "f) Pentru var C: record Lung, Lat: integer; end; cu C.Lung := 5; C.Lat := 3;  valoarea C.Lung * C.Lat  =", "expr": "C.Lung*C.Lat", "accept": ["15"], "kind": "num", "display": "15"}], "i4_code": "type Carte = record\n       Titlu : string[35];\n       Pagini : integer;\n       Pret : real;\n     end;\n     Biblioteca = array [1..40] of Carte;\n     FisierCarti = file of Carte;\nvar  B : Biblioteca;   C : Carte;   FC : FisierCarti;", "i4_q": ["a) Precizați tipul indicilor și tipul componentelor pentru tabloul Biblioteca, precum și tipul de bază al fișierului FC:", "b) Scrieți notația PASCAL pentru câmpul Pagini al celei de-a 7-a cărți din tabloul B și instrucțiunea care copiază datele cărții B[3] în variabila C:", "c) Scrieți cele 4 apeluri de proceduri PASCAL (în ordinea corectă) pentru a asocia fișierul FC cu 'CARTI.DAT', a-l deschide pentru scriere, a scrie variabila C și a-l închide:"], "i5_q": ["a) Definiți tipul articol Angajat cu câmpurile Nume (șir de caractere), Varsta (întreg) și Salariu (real), apoi declarați variabila A de tip Angajat.", "b) Definiți tipul tablou unidimensional Temperaturi indexat pe subdomeniul 0..23 cu componente întregi și declarați variabila T de tip Temperaturi.", "c) Definiți tipul mulțime MultimeVocale pe baza subdomeniului 'A'..'Z', declarați variabilele V1, V2, R de acest tip și scrieți instrucțiunea care memorează în R intersecția mulțimilor V1 și V2."], "i6_code": "Program StructV5;\ntype Mat = array [1..3, 1.5..4.5] of integer;\n     FisChar = file of char;\n     FisDublu = file of FisChar;\n     Mult = set of 1..10;\nvar  M : Mult;\n     F : text;\nbegin\n  M := [1, 2, 5];\n  writeln(M[2]);\n  assign(F, 'OUT.TXT');\n  reset(F);\n  writeln(F, 'Final');\n  close(F);\nend."}];
+
+  const TYPE_LABELS = {
+    tablou: "tablou (array)",
+    sir: "șir de caractere (string)",
+    articol: "articol (record)",
+    multime: "mulțime (set)",
+    fisier: "fișier (file / text)"
+  };
+
+  let state = {
+    clasa: "",
+    nume: "",
+    pin: "",
+    variant: null,
+    currentSlide: 0,
+    startedAt: null,
+    slideStartAt: null,
+    slideTimes: { I1: 0, I2: 0, I3: 0, I4: 0, I5: 0, I6: 0 },
+    timerId: null,
+    remainingSec: DURATION_SECONDS,
+    warnings: 0,
+    lastViolationAt: 0,
+    examActive: false,
+    finished: false,
+    answers: {
+      i1: {},
+      i2: {},
+      i3: {},
+      i4: ["", "", ""],
+      i5: ["", "", ""],
+      i6_errs: ["", "", "", ""],
+      i6_prog: ""
+    },
+    lastPayload: null
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  if (IS_DEMO) {
+    $("demoBanner").classList.add("show");
+  }
+
+  $("selectClass").addEventListener("change", () => {
+    const cls = $("selectClass").value;
+    const sel = $("selectStudent");
+    sel.innerHTML = "";
+    if (!cls || !ROSTERS[cls]) {
+      sel.disabled = true;
+      sel.innerHTML = '<option value="">— Alege mai întâi clasa —</option>';
+      return;
+    }
+    sel.disabled = false;
+    const defOpt = document.createElement("option");
+    defOpt.value = "";
+    defOpt.textContent = "— Selectează numele tău —";
+    sel.appendChild(defOpt);
+
+    ROSTERS[cls].forEach(st => {
+      const opt = document.createElement("option");
+      opt.value = st.nume;
+      opt.textContent = st.nume;
+      sel.appendChild(opt);
+    });
+  });
+
+  function showLoginError(msg) {
+    const el = $("loginError");
+    el.textContent = msg;
+    el.classList.add("show");
+  }
+  function hideLoginError() {
+    $("loginError").classList.remove("show");
+  }
+
+  async function postToScript(payload) {
+    if (IS_DEMO) {
+      return { ok: true, demo: true };
+    }
+    const resp = await fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    const text = await resp.text();
+    try {
+      return JSON.parse(text);
+    } catch (e) {
+      return { ok: resp.ok, raw: text };
+    }
+  }
+
+  function requestFullscreenSafe() {
+    try {
+      const el = document.documentElement;
+      if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    } catch (e) {}
+  }
+
+  function shuffleArray(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = a[i];
+      a[i] = a[j];
+      a[j] = tmp;
+    }
+    return a;
+  }
+
+  function pickIdx(n) {
+    return Math.floor(Math.random() * n);
+  }
+
+  function stripPrefix(str, regex) {
+    return String(str || "").replace(regex, "").trim();
+  }
+
+  function generateMixedTest() {
+    const numV = VARIANTS.length;
+    const letters = ["a", "b", "c", "d"];
+
+    let pickedI1 = [];
+    for (let slot = 0; slot < 5; slot++) {
+      const vIdx = pickIdx(numV);
+      const src = VARIANTS[vIdx].i1[slot];
+      const origCorrectText = src.opts[src.ans];
+      const shuffledEntries = shuffleArray(letters.map(l => ({ key: l, text: src.opts[l] })));
+      const newOpts = {};
+      let newAns = "a";
+      shuffledEntries.forEach((entry, idx) => {
+        const newLetter = letters[idx];
+        newOpts[newLetter] = entry.text;
+        if (entry.key === src.ans) newAns = newLetter;
+      });
+      pickedI1.push({
+        qBody: stripPrefix(src.q, /^\d+\)\s*/),
+        short: src.short,
+        srcV: VARIANTS[vIdx].id,
+        opts: newOpts,
+        ans: newAns,
+        ansText: origCorrectText
+      });
+    }
+    pickedI1 = shuffleArray(pickedI1).map((item, idx) => ({
+      q: `${idx + 1}) ${item.qBody}`,
+      short: item.short,
+      srcV: item.srcV,
+      opts: item.opts,
+      ans: item.ans,
+      ansText: item.ansText
+    }));
+
+    let pickedI2 = [];
+    for (let slot = 0; slot < 5; slot++) {
+      const vIdx = pickIdx(numV);
+      const src = VARIANTS[vIdx].i2[slot];
+      pickedI2.push({
+        text: src.text,
+        short: src.short,
+        ans: src.ans,
+        srcV: VARIANTS[vIdx].id
+      });
+    }
+    pickedI2 = shuffleArray(pickedI2).map((item, idx) => ({
+      num: idx + 1,
+      text: item.text,
+      short: item.short,
+      ans: item.ans,
+      srcV: item.srcV
+    }));
+
+    const exprLetters = ["a", "b", "c", "d", "e", "f"];
+    let pickedI3 = [];
+    for (let slot = 0; slot < 6; slot++) {
+      const vIdx = pickIdx(numV);
+      const src = VARIANTS[vIdx].i3[slot];
+      const cleanLabel = stripPrefix(src.label, /^[a-f]\)\s*/);
+      pickedI3.push({
+        label: `${exprLetters[slot]}) ${cleanLabel}`,
+        expr: src.expr,
+        accept: src.accept,
+        kind: src.kind,
+        display: src.display,
+        srcV: VARIANTS[vIdx].id
+      });
+    }
+
+    const v4Obj = VARIANTS[pickIdx(numV)];
+
+    const v5aObj = VARIANTS[pickIdx(numV)];
+    const v5bObj = VARIANTS[pickIdx(numV)];
+    const v5cObj = VARIANTS[pickIdx(numV)];
+    const i5_q = [v5aObj.i5_q[0], v5bObj.i5_q[1], v5cObj.i5_q[2]];
+    const i5_tags = [v5aObj.id, v5bObj.id, v5cObj.id];
+
+    const v6Obj = VARIANTS[pickIdx(numV)];
+
+    const mixCode = `Mix (I4:V${v4Obj.id} | I5:V${i5_tags[0]}/${i5_tags[1]}/${i5_tags[2]} | I6:V${v6Obj.id})`;
+
+    return {
+      id: "MIX",
+      name: mixCode,
+      v4Id: v4Obj.id,
+      v5Ids: i5_tags,
+      v6Id: v6Obj.id,
+      i1: pickedI1,
+      i2: pickedI2,
+      i3: pickedI3,
+      i4_code: v4Obj.i4_code,
+      i4_q: v4Obj.i4_q,
+      i5_q: i5_q,
+      i6_code: v6Obj.i6_code
+    };
+  }
+
+  $("btnStart").addEventListener("click", async () => {
+    hideLoginError();
+    const clasa = $("selectClass").value;
+    const nume = $("selectStudent").value;
+    const pin = $("inputPin").value.trim();
+    const pass = $("inputPass").value.trim();
+
+    if (!clasa) return showLoginError("Selectează clasa ta (11-a A sau 11-a B).");
+    if (!nume) return showLoginError("Selectează numele și prenumele din catalog.");
+    if (!pin) return showLoginError("Introdu codul PIN individual de 4 cifre.");
+    if (!pass) return showLoginError("Introdu parola testului comunicată de profesor.");
+
+    const studentObj = (ROSTERS[clasa] || []).find(s => s.nume === nume);
+    if (!studentObj || studentObj.pin !== pin) {
+      return showLoginError("Codul PIN introdus nu corespunde elevului selectat.");
+    }
+    if (pass.toUpperCase() !== TEST_PASSWORD) {
+      return showLoginError("Parola testului este incorectă.");
+    }
+
+    const btn = $("btnStart");
+    btn.disabled = true;
+    btn.textContent = "Se verifică accesul...";
+
+    const chosenVariant = generateMixedTest();
+
+    try {
+      const res = await postToScript({
+        action: "start",
+        nume: nume,
+        clasa: clasa,
+        pin: pin,
+        varianta: chosenVariant.name
+      });
+      if (res && res.blocked) {
+        btn.disabled = false;
+        btn.textContent = "Începe evaluarea →";
+        return showLoginError(res.mesaj || "Ai finalizat deja această evaluare. Contactează profesorul.");
+      }
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = "Începe evaluarea →";
+      return showLoginError("Nu s-a putut contacta serverul Google Sheets. Verifică conexiunea la internet și încearcă din nou.");
+    }
+
+    state.clasa = clasa;
+    state.nume = nume;
+    state.pin = pin;
+    state.variant = chosenVariant;
+    state.currentSlide = 0;
+    state.startedAt = Date.now();
+    state.slideStartAt = Date.now();
+    state.remainingSec = DURATION_SECONDS;
+    state.warnings = 0;
+    state.examActive = true;
+
+    $("screenLogin").classList.add("hidden");
+    $("examTopbar").classList.remove("hidden");
+    $("screenExam").classList.remove("hidden");
+
+    $("tbStudent").textContent = nume;
+    $("tbClass").textContent = clasa;
+    $("tbVariant").textContent = chosenVariant.name;
+
+    requestFullscreenSafe();
+    renderSlide(0);
+    startTimer();
+  });
+
+  function startTimer() {
+    updateTimerDisplay();
+    state.timerId = setInterval(() => {
+      if (!state.examActive) return;
+      state.remainingSec--;
+      updateTimerDisplay();
+      if (state.remainingSec <= 0) {
+        clearInterval(state.timerId);
+        finishExam("Timp expirat");
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    const m = Math.floor(Math.max(0, state.remainingSec) / 60);
+    const s = Math.max(0, state.remainingSec) % 60;
+    const txt = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    const el = $("tbTimer");
+    el.textContent = txt;
+    if (state.remainingSec <= 300) el.classList.add("low");
+  }
+
+  function recordSlideTime() {
+    const key = "I" + (state.currentSlide + 1);
+    const elapsed = Math.max(1, Math.round((Date.now() - state.slideStartAt) / 1000));
+    state.slideTimes[key] = (state.slideTimes[key] || 0) + elapsed;
+    state.slideStartAt = Date.now();
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderSlide(idx) {
+    const v = state.variant;
+    const container = $("slideContainer");
+    $("slideError").classList.remove("show");
+    $("tbStep").textContent = `Item ${idx + 1} / 6`;
+    $("progressFill").style.width = `${Math.round(((idx + 1) / 6) * 100)}%`;
+
+    const btnNext = $("btnNext");
+    if (idx === 5) {
+      btnNext.textContent = "Finalizează și trimite evaluarea ✓";
+      btnNext.classList.add("btn-success");
+    } else {
+      btnNext.textContent = "Itemul următor →";
+      btnNext.classList.remove("btn-success");
+    }
+
+    let html = "";
+
+    if (idx === 0) {
+      html += '<div class="domain-tag">I. Domeniul Cunoaștere și înțelegere • 5 puncte</div>';
+      html += '<h2>Itemul 1 — Alegere multiplă</h2>';
+      html += '<p class="subtitle">Citiți enunțurile de mai jos și selectați varianta corectă de răspuns (5 × 1 p. = 5 p.).</p>';
+      v.i1.forEach((item, qIdx) => {
+        html += `<div class="mcq-item"><div class="mcq-q">${escapeHtml(item.q)}</div><div class="mcq-opts">`;
+        ["a", "b", "c", "d"].forEach(letter => {
+          const checked = state.answers.i1[qIdx] === letter ? "checked" : "";
+          html += `<label class="mcq-opt">
+            <input type="radio" name="i1_q${qIdx}" value="${letter}" ${checked} />
+            <span><strong>${letter})</strong> ${escapeHtml(item.opts[letter])}</span>
+          </label>`;
+        });
+        html += '</div></div>';
+      });
+    } else if (idx === 1) {
+      html += '<div class="domain-tag">I. Domeniul Cunoaștere și înțelegere • 5 puncte</div>';
+      html += '<h2>Itemul 2 — Alegerea tipului de date structurat potrivit</h2>';
+      html += '<p class="subtitle">Selectați tipul de date structurat cel mai potrivit din limbajul PASCAL pentru fiecare dintre cele 5 situații practice (5 × 1 p. = 5 p.).</p>';
+      v.i2.forEach((sItem, sIdx) => {
+        const cur = state.answers.i2[sIdx] || "";
+        html += `<div class="sit-row">
+          <div class="sit-text"><strong>${sItem.num})</strong> ${escapeHtml(sItem.text)}</div>
+          <select id="i2_s${sIdx}">
+            <option value="">— Alege tipul structurat —</option>
+            <option value="tablou" ${cur==="tablou"?"selected":""}>tablou (array)</option>
+            <option value="sir" ${cur==="sir"?"selected":""}>șir de caractere (string)</option>
+            <option value="articol" ${cur==="articol"?"selected":""}>articol (record)</option>
+            <option value="multime" ${cur==="multime"?"selected":""}>mulțime (set)</option>
+            <option value="fisier" ${cur==="fisier"?"selected":""}>fișier (file / text)</option>
+          </select>
+        </div>`;
+      });
+    } else if (idx === 2) {
+      html += '<div class="domain-tag">II. Domeniul Aplicare și operare • 6 puncte</div>';
+      html += '<h2>Itemul 3 — Evaluarea expresiilor și construcțiilor PASCAL</h2>';
+      html += '<p class="subtitle">Determinați / calculați valoarea fiecărei expresii (6 × 1 p. = 6 p.). Scrieți doar rezultatul final (ex.: <code>12</code>, <code>true</code>, <code>false</code>).</p>';
+      v.i3.forEach((eItem, eIdx) => {
+        const cur = state.answers.i3[eIdx] || "";
+        html += `<div class="expr-row">
+          <div class="expr-lbl">${escapeHtml(eItem.label)}</div>
+          <input type="text" id="i3_e${eIdx}" value="${escapeHtml(cur)}" placeholder="Rezultat..." autocomplete="off" />
+        </div>`;
+      });
+    } else if (idx === 3) {
+      html += '<div class="domain-tag">II. Domeniul Aplicare și operare • 6 puncte</div>';
+      html += '<h2>Itemul 4 — Analiza structurilor de date</h2>';
+      html += '<p class="subtitle">Analizați secvența declarativă în limbajul PASCAL și răspundeți la cele 3 cerințe (3 × 2 p. = 6 p.).</p>';
+      html += `<div class="code-box">${escapeHtml(v.i4_code)}</div>`;
+      v.i4_q.forEach((qTxt, qIdx) => {
+        html += `<div class="subq-block">
+          <label for="i4_q${qIdx}">${escapeHtml(qTxt)}</label>
+          <textarea id="i4_q${qIdx}" rows="2" placeholder="Scrie răspunsul aici...">${escapeHtml(state.answers.i4[qIdx] || "")}</textarea>
+        </div>`;
+      });
+    } else if (idx === 4) {
+      html += '<div class="domain-tag">II. Domeniul Aplicare și operare • 6 puncte</div>';
+      html += '<h2>Itemul 5 — Scrierea declarațiilor PASCAL</h2>';
+      html += '<p class="subtitle">Scrieți în limbajul PASCAL secvențele declarative și instrucțiunile corespunzătoare cerințelor (3 × 2 p. = 6 p.).</p>';
+      v.i5_q.forEach((qTxt, qIdx) => {
+        html += `<div class="subq-block">
+          <label for="i5_q${qIdx}">${escapeHtml(qTxt)}</label>
+          <textarea id="i5_q${qIdx}" class="code-input" rows="3" placeholder="Scrie codul PASCAL aici...">${escapeHtml(state.answers.i5[qIdx] || "")}</textarea>
+        </div>`;
+      });
+    } else if (idx === 5) {
+      html += '<div class="domain-tag">III. Domeniul Integrare și transfer • 8 puncte</div>';
+      html += '<h2>Itemul 6 — Depistarea și corectarea erorilor</h2>';
+      html += '<p class="subtitle">Programul PASCAL de mai jos conține <strong>4 erori</strong> (sintactice sau semantice). Identificați cele 4 erori și explicați pe scurt cauza fiecăreia (4 p.), apoi rescrieți programul corectat (4 p.).</p>';
+      html += `<div class="code-box">${escapeHtml(v.i6_code)}</div>`;
+
+      html += '<label style="display:block; margin-bottom:8px;">a) Cele 4 erori identificate și cauza apariției fiecăreia (4 p.):</label>';
+      html += '<div class="err-grid">';
+      for (let k = 0; k < 4; k++) {
+        html += `<div class="err-row">
+          <div class="err-num">${k + 1}</div>
+          <input type="text" id="i6_err${k}" value="${escapeHtml(state.answers.i6_errs[k] || "")}" placeholder="Eroarea ${k + 1} și explicația scurtă..." autocomplete="off" />
+        </div>`;
+      }
+      html += '</div>';
+
+      html += `<div class="subq-block">
+        <label for="i6_prog">b) Programul PASCAL rescris corect (4 p.):</label>
+        <textarea id="i6_prog" class="code-input" rows="9" placeholder="Rescrie aici programul complet și corectat...">${escapeHtml(state.answers.i6_prog || "")}</textarea>
+      </div>`;
+    }
+
+    container.innerHTML = html;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function saveCurrentSlideAnswers() {
+    const idx = state.currentSlide;
+    const v = state.variant;
+    if (idx === 0) {
+      v.i1.forEach((_, qIdx) => {
+        const checked = document.querySelector(`input[name="i1_q${qIdx}"]:checked`);
+        state.answers.i1[qIdx] = checked ? checked.value : "";
+      });
+    } else if (idx === 1) {
+      v.i2.forEach((_, sIdx) => {
+        const el = $(`i2_s${sIdx}`);
+        state.answers.i2[sIdx] = el ? el.value : "";
+      });
+    } else if (idx === 2) {
+      v.i3.forEach((_, eIdx) => {
+        const el = $(`i3_e${eIdx}`);
+        state.answers.i3[eIdx] = el ? el.value.trim() : "";
+      });
+    } else if (idx === 3) {
+      for (let i = 0; i < 3; i++) {
+        const el = $(`i4_q${i}`);
+        state.answers.i4[i] = el ? el.value.trim() : "";
+      }
+    } else if (idx === 4) {
+      for (let i = 0; i < 3; i++) {
+        const el = $(`i5_q${i}`);
+        state.answers.i5[i] = el ? el.value.trim() : "";
+      }
+    } else if (idx === 5) {
+      for (let k = 0; k < 4; k++) {
+        const el = $(`i6_err${k}`);
+        state.answers.i6_errs[k] = el ? el.value.trim() : "";
+      }
+      const progEl = $("i6_prog");
+      state.answers.i6_prog = progEl ? progEl.value.trim() : "";
+    }
+  }
+
+  $("btnNext").addEventListener("click", () => {
+    if (!state.examActive) return;
+    saveCurrentSlideAnswers();
+    recordSlideTime();
+
+    if (state.currentSlide < 5) {
+      state.currentSlide++;
+      renderSlide(state.currentSlide);
+      postToScript({
+        action: "progress",
+        nume: state.nume,
+        clasa: state.clasa,
+        pin: state.pin,
+        varianta: state.variant.name,
+        slide: `Item ${state.currentSlide + 1} / 6`,
+        abateri: state.warnings
+      }).catch(() => {});
+    } else {
+      finishExam("Trimis");
+    }
+  });
+
+  function checkItem3Answer(raw, itemObj) {
+    const cleaned = String(raw || "").trim();
+    if (!cleaned) return false;
+    if (itemObj.kind === "bool") {
+      return itemObj.accept.includes(cleaned.toLowerCase());
+    }
+    if (itemObj.kind === "num") {
+      return itemObj.accept.includes(cleaned.replace(/\s+/g, ""));
+    }
+    return itemObj.accept.includes(cleaned);
+  }
+
+  function buildSubmissionPayload(statusFinal) {
+    const v = state.variant;
+
+    let scorI1 = 0;
+    let detI1 = [];
+    v.i1.forEach((q, idx) => {
+      const ans = state.answers.i1[idx] || "-";
+      const ok = ans === q.ans;
+      if (ok) scorI1++;
+      detI1.push(`• Q${idx + 1} [V${q.srcV} • ${q.short}]: ${ans} ${ok ? "[✓]" : `[✗ corect: ${q.ans} — ${q.ansText}]`}`);
+    });
+
+    let scorI2 = 0;
+    let detI2 = [];
+    v.i2.forEach((s, idx) => {
+      const ans = state.answers.i2[idx] || "-";
+      const ok = ans === s.ans;
+      if (ok) scorI2++;
+      const ansLbl = TYPE_LABELS[ans] || ans;
+      const corLbl = TYPE_LABELS[s.ans] || s.ans;
+      detI2.push(`• ${s.num}) ${s.short} [V${s.srcV}] -> ${ansLbl} ${ok ? "[✓]" : `[✗ corect: ${corLbl}]`}`);
+    });
+
+    let scorI3 = 0;
+    let detI3 = [];
+    v.i3.forEach((e, idx) => {
+      const ans = state.answers.i3[idx] || "-";
+      const ok = checkItem3Answer(ans, e);
+      if (ok) scorI3++;
+      detI3.push(`• ${e.expr} [V${e.srcV}] = ${ans} ${ok ? "[✓]" : `[✗ corect: ${e.display}]`}`);
+    });
+
+    const detaliiAuto =
+      `[${v.name}]\n` +
+      `--- I1 (Grilă: ${scorI1}/5p) ---\n` + detI1.join("\n") + "\n" +
+      `--- I2 (Tipuri structurate: ${scorI2}/5p) ---\n` + detI2.join("\n") + "\n" +
+      `--- I3 (Expresii: ${scorI3}/6p) ---\n` + detI3.join("\n");
+
+    const raspunsI4 =
+      `[I4: Varianta ${v.v4Id} — Analiza structurilor]\n` +
+      `a) ${v.i4_q[0]}\n   Răspuns: ${state.answers.i4[0] || "-"}\n` +
+      `b) ${v.i4_q[1]}\n   Răspuns: ${state.answers.i4[1] || "-"}\n` +
+      `c) ${v.i4_q[2]}\n   Răspuns: ${state.answers.i4[2] || "-"}`;
+
+    const raspunsI5 =
+      `[I5: Mix a=V${v.v5Ids[0]} | b=V${v.v5Ids[1]} | c=V${v.v5Ids[2]}]\n` +
+      `[V${v.v5Ids[0]}] ${v.i5_q[0]}\n   Răspuns: ${state.answers.i5[0] || "-"}\n` +
+      `[V${v.v5Ids[1]}] ${v.i5_q[1]}\n   Răspuns: ${state.answers.i5[1] || "-"}\n` +
+      `[V${v.v5Ids[2]}] ${v.i5_q[2]}\n   Răspuns: ${state.answers.i5[2] || "-"}`;
+
+    const raspunsI6 =
+      `[I6: Varianta ${v.v6Id} — Program StructV${v.v6Id}]\n` +
+      `a) Erorile identificate:\n` +
+      `1. ${state.answers.i6_errs[0] || "-"}\n` +
+      `2. ${state.answers.i6_errs[1] || "-"}\n` +
+      `3. ${state.answers.i6_errs[2] || "-"}\n` +
+      `4. ${state.answers.i6_errs[3] || "-"}\n` +
+      `b) Program corectat:\n${state.answers.i6_prog || "-"}`;
+
+    const durataMin = ((Date.now() - state.startedAt) / 60000).toFixed(1);
+    const timpSlideStr = Object.entries(state.slideTimes)
+      .map(([k, val]) => `${k}: ${val}s`)
+      .join(" | ");
+
+    return {
+      action: "submit",
+      nume: state.nume,
+      clasa: state.clasa,
+      pin: state.pin,
+      varianta: v.name,
+      status: statusFinal,
+      abateri: state.warnings,
+      durataMin: durataMin,
+      timpSlide: timpSlideStr,
+      scorI1: scorI1,
+      scorI2: scorI2,
+      scorI3: scorI3,
+      detaliiAuto: detaliiAuto,
+      raspunsI4: raspunsI4,
+      raspunsI5: raspunsI5,
+      raspunsI6: raspunsI6
+    };
+  }
+
+  async function finishExam(statusFinal) {
+    if (state.finished) return;
+    state.finished = true;
+    state.examActive = false;
+    if (state.timerId) clearInterval(state.timerId);
+    $("warnOverlay").classList.remove("show");
+
+    saveCurrentSlideAnswers();
+    recordSlideTime();
+
+    const payload = buildSubmissionPayload(statusFinal);
+    state.lastPayload = payload;
+
+    $("examTopbar").classList.add("hidden");
+    $("screenExam").classList.add("hidden");
+    $("screenFinish").classList.remove("hidden");
+
+    const isCanceled = statusFinal.toLowerCase().includes("anulat");
+    $("finBadge").textContent = isCanceled ? "Evaluare anulată" : "Evaluare finalizată";
+    $("finTitle").textContent = isCanceled
+      ? "Testul a fost anulat automat (2 ieșiri din fereastră)"
+      : "Lucrarea a fost trimisă profesorului!";
+    $("finMessage").textContent = IS_DEMO
+      ? "Mod DEMO activ: datele au fost calculate local (fără trimitere spre Google Sheets)."
+      : "Se trimit răspunsurile către Google Sheets...";
+
+    const autoTotal = payload.scorI1 + payload.scorI2 + payload.scorI3;
+    $("finSummary").innerHTML = `
+      <strong>Rezumat evaluare:</strong>
+      <ul>
+        <li><strong>Elev:</strong> ${escapeHtml(payload.nume)} (${escapeHtml(payload.clasa)})</li>
+        <li><strong>Combinația primită:</strong> ${escapeHtml(payload.varianta)}</li>
+        <li><strong>Status:</strong> ${escapeHtml(payload.status)} (Abateri: ${payload.abateri})</li>
+        <li><strong>Punctaj itemi obiectivi (corectare automată):</strong> <strong>${autoTotal} / 16 puncte</strong> (I1: ${payload.scorI1}/5p • I2: ${payload.scorI2}/5p • I3: ${payload.scorI3}/6p)</li>
+        <li><strong>Itemi deschiși (I4, I5, I6 — max 20p):</strong> vor fi verificați de profesor, iar nota finală se calculează din totalul de 36 puncte.</li>
+      </ul>
+    `;
+
+    if (IS_DEMO) {
+      $("finBackupWrap").classList.remove("hidden");
+      $("btnRetrySend").classList.add("hidden");
+      return;
+    }
+
+    await sendPayloadWithUI(payload);
+  }
+
+  async function sendPayloadWithUI(payload) {
+    const errBox = $("finErrorBox");
+    errBox.classList.remove("show");
+    try {
+      const res = await postToScript(payload);
+      if (res && res.ok) {
+        $("finMessage").textContent = "Răspunsurile tale au fost înregistrate cu succes în Google Sheets. Poți închide această pagină.";
+        $("finBackupWrap").classList.add("hidden");
+      } else {
+        throw new Error((res && (res.mesaj || res.eroare)) || "Răspuns invalid de la server.");
+      }
+    } catch (err) {
+      $("finMessage").textContent = "A apărut o problemă de rețea la trimitere. Nu închide pagina!";
+      errBox.textContent = "Eroare la trimitere: " + err.message + " — Apasă «Încearcă din nou» sau descarcă fișierul de rezervă și predă-l profesorului.";
+      errBox.classList.add("show");
+      $("finBackupWrap").classList.remove("hidden");
+    }
+  }
+
+  $("btnRetrySend").addEventListener("click", () => {
+    if (state.lastPayload) sendPayloadWithUI(state.lastPayload);
+  });
+
+  $("btnDownloadBackup").addEventListener("click", () => {
+    if (!state.lastPayload) return;
+    const p = state.lastPayload;
+    const txt = [
+      "=== COPIE DE REZERVĂ — EVALUARE INFORMATICĂ CLASA 11 UNITATEA 1 ===",
+      `Elev: ${p.nume} | Clasa: ${p.clasa} | PIN: ${p.pin}`,
+      `Varianta: ${p.varianta} | Status: ${p.status} | Abateri: ${p.abateri} | Durata: ${p.durataMin} min`,
+      `Timp/slide: ${p.timpSlide}`,
+      `Scor auto: ${p.scorI1 + p.scorI2 + p.scorI3} / 16 (I1=${p.scorI1}, I2=${p.scorI2}, I3=${p.scorI3})`,
+      "",
+      p.detaliiAuto,
+      "",
+      "=== ITEM 4 ===",
+      p.raspunsI4,
+      "",
+      "=== ITEM 5 ===",
+      p.raspunsI5,
+      "",
+      "=== ITEM 6 ===",
+      p.raspunsI6
+    ].join("\n");
+    const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `rezerva_${p.clasa.replace(/\s+/g,"")}_${p.nume.replace(/\s+/g,"_")}.txt`;
+    a.click();
+  });
+
+  function triggerViolation() {
+    if (!state.examActive || state.finished) return;
+    const now = Date.now();
+    if (now - state.lastViolationAt < 1500) return;
+    state.lastViolationAt = now;
+
+    state.warnings++;
+    $("tbWarn").textContent = `Abateri: ${state.warnings} / 2`;
+
+    if (state.warnings === 1) {
+      postToScript({
+        action: "warning",
+        nume: state.nume,
+        clasa: state.clasa,
+        pin: state.pin,
+        varianta: state.variant.name,
+        slide: `Item ${state.currentSlide + 1} / 6`,
+        abateri: 1
+      }).catch(() => {});
+
+      const overlay = $("warnOverlay");
+      const cdEl = $("warnCountdown");
+      const btn = $("btnResumeExam");
+      overlay.classList.add("show");
+      btn.disabled = true;
+      let sec = 5;
+      cdEl.textContent = sec;
+      const iv = setInterval(() => {
+        sec--;
+        cdEl.textContent = sec;
+        if (sec <= 0) {
+          clearInterval(iv);
+          btn.disabled = false;
+        }
+      }, 1000);
+    } else if (state.warnings >= 2) {
+      finishExam("Anulat (2 ieșiri)");
+    }
+  }
+
+  $("btnResumeExam").addEventListener("click", () => {
+    $("warnOverlay").classList.remove("show");
+    requestFullscreenSafe();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) triggerViolation();
+  });
+  window.addEventListener("blur", () => {
+    triggerViolation();
+  });
+  document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement && state.examActive && !state.finished) {
+      triggerViolation();
+    }
+  });
+
+  document.addEventListener("contextmenu", e => {
+    if (state.examActive) e.preventDefault();
+  });
+  ["copy", "cut", "paste"].forEach(ev => {
+    document.addEventListener(ev, e => {
+      if (state.examActive) e.preventDefault();
+    });
+  });
+  document.addEventListener("keydown", e => {
+    if (!state.examActive) return;
+    const k = e.key.toLowerCase();
+    if (
+      e.key === "F12" ||
+      (e.ctrlKey && ["c", "v", "x", "u", "s", "p"].includes(k)) ||
+      (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(k))
+    ) {
+      e.preventDefault();
+    }
+  });
+})();
+</script>
+</body>
+</html>
