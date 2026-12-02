@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test de încălzire — Informatică (Clasa a XII-a, Subprograme în PASCAL)</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-hover: #152b47;
+      --accent: #2563eb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --ok: #166534;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --err: #b91c1c;
+      --err-bg: #fef2f2;
+      --err-border: #fecaca;
+      --info-bg: #eff6ff;
+      --info-border: #bfdbfe;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 920px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+      padding: 28px 32px;
+      border: 1px solid #e2e8f0;
+    }
+    .badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.4px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      color: var(--primary);
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      color: var(--primary);
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      color: var(--primary);
+    }
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .info-box {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    .info-box strong { color: var(--primary); }
+    .info-box ul { margin: 8px 0 0; padding-left: 20px; }
+    .info-box li { margin-bottom: 4px; }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    }
+    .topbar-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+    .pill {
+      background: rgba(255,255,255,0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .pill.practice {
+      background: #16a34a;
+      color: #fff;
+    }
+    .pill.timer {
+      background: #0f172a;
+      font-family: Consolas, monospace;
+      font-size: 14px;
+      padding: 4px 12px;
+    }
+    .nav-strip {
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: var(--text);
+      background: #fff;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    textarea.code-input {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 13.5px;
+      background: #fcfdff;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 11px 20px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.05s;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn:active { transform: translateY(1px); }
+    .btn-success { background: #15803d; }
+    .btn-success:hover { background: #166534; }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid #cbd5e1;
+    }
+    .btn-outline:hover { background: #f8fafc; border-color: var(--primary); }
+    .actions-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Question blocks */
+    .domain-tag {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #1e3a5f;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 13.8px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      margin: 12px 0 18px;
+      border: 1px solid #334155;
+      line-height: 1.5;
+    }
+    .mcq-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .mcq-q {
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 14.5px;
+    }
+    .mcq-opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .mcq-opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 9px 12px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.12s;
+    }
+    .mcq-opt:hover { border-color: var(--accent); background: #eff6ff; }
+    .mcq-opt input { width: auto; margin: 0; accent-color: var(--accent); }
+
+    .sit-row {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      align-items: center;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+    }
+    .expr-row {
+      display: grid;
+      grid-template-columns: 2.1fr 0.9fr;
+      align-items: center;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+    }
+    .expr-lbl {
+      font-family: Consolas, monospace;
+      font-size: 13.4px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .subq-block { margin-bottom: 16px; }
+    .subq-block label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14.2px; }
+
+    .err-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
+    .err-row { display: grid; grid-template-columns: 36px 1fr; align-items: center; gap: 8px; }
+    .err-num {
+      font-weight: 700;
+      color: var(--primary);
+      text-align: center;
+      background: #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 0;
+    }
+
+    /* Results & Review */
+    .score-banner {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .score-big {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .review-item {
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      border: 1px solid #e2e8f0;
+    }
+    .review-item.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .review-item.bad { background: var(--err-bg); border-color: var(--err-border); }
+    .review-item.open { background: #f8fafc; border-color: #cbd5e1; }
+    .rev-exp { color: #334155; font-size: 13.3px; margin-top: 4px; }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .compare-box {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      white-space: pre-wrap;
+    }
+    .compare-box.model {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+    .compare-box code, .compare-box.mono {
+      font-family: Consolas, monospace;
+      font-size: 12.8px;
+    }
+    .hidden { display: none !important; }
+
+    @media (max-width: 720px) {
+      .mcq-opts, .expr-row, .sit-row, .compare-grid { grid-template-columns: 1fr; }
+      .card { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div id="topWrap" class="hidden">
+    <div class="topbar">
+      <div class="topbar-meta">
+        <span class="pill practice">MOD ANTRENAMENT (FĂRĂ RESTRICȚII)</span>
+        <span class="pill">Informatică • Clasa a XII-a</span>
+        <span class="pill" id="tbStep">Item 1 / 6</span>
+      </div>
+      <div class="topbar-meta">
+        <span class="pill timer" id="tbTimer">Timp: 00:00</span>
+      </div>
+    </div>
+    <div class="nav-strip" id="navStrip"></div>
+  </div>
+
+  <!-- SCREEN 1: INTRO -->
+  <div id="screenIntro" class="container">
+    <div class="card">
+      <div class="badge">Test de încălzire • Acces liber (fără parolă / PIN)</div>
+      <h1>Antrenament — Unitatea 1: Subprograme (Funcții și proceduri în PASCAL)</h1>
+      <p class="subtitle">Model orientativ cu <strong>aceeași structură de 6 itemi (36 puncte)</strong> ca evaluarea sumativă reală, dar cu <strong>întrebări și programe complet diferite</strong>, pentru exersare acasă sau în clasă.</p>
+
+      <div class="info-box">
+        <strong>Ce trebuie să știi despre acest test de încălzire:</strong>
+        <ul>
+          <li><strong>Acces liber:</strong> nu cere parolă, PIN și nu trimite note în catalog — rezultatul rămâne doar pe ecranul tău.</li>
+          <li><strong>Fără restricții:</strong> poți naviga liber înainte și înapoi între itemii 1–6 și poți folosi notițele pentru a înțelege structura cerințelor.</li>
+          <li><strong>Autoverificare instantă:</strong> la final primești punctajul automat la Itemii 1–3 (16 puncte) cu explicații, precum și <strong>rezolvările-model din barem</strong> la Itemii 4–6 (20 puncte) ca să îți compari răspunsurile.</li>
+          <li><strong>Atenție la evaluarea reală:</strong> în timpul evaluării sumative vor fi active parola, codul PIN, ecranul complet, navigarea într-un singur sens și alte combinații de sarcini.</li>
+        </ul>
+      </div>
+
+      <div class="actions-row" style="justify-content: flex-end; border-top: none; margin-top: 6px; padding-top: 0;">
+        <button id="btnStartWarmup" class="btn btn-success">Începe testul de încălzire →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: SLIDES -->
+  <div id="screenExam" class="container hidden">
+    <div class="card">
+      <div id="slideContainer"></div>
+
+      <div class="actions-row">
+        <button id="btnPrev" class="btn btn-outline">← Itemul anterior</button>
+        <button id="btnNext" class="btn">Itemul următor →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: RESULTS & SELF-CHECK -->
+  <div id="screenResults" class="container hidden">
+    <div class="card">
+      <div class="badge">Autoverificare și barem</div>
+      <h1>Rezultatele testului de încălzire</h1>
+      <p class="subtitle">Verifică mai jos punctajul obținut la itemii obiectivi (I1–I3) și compară răspunsurile tale cu modelele corecte pentru itemii deschiși (I4–I6).</p>
+
+      <div class="score-banner">
+        <div>
+          <div style="font-size: 13.5px; color: #475569; font-weight: 600;">Punctaj itemi obiectivi (corectare automată)</div>
+          <div class="score-big" id="resAutoBig">0 / 16 puncte</div>
+        </div>
+        <div id="resBreakdown" style="font-size: 14px; color: #334155;"></div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="btnBackToEdit" class="btn btn-outline">← Revino la itemi</button>
+          <button id="btnRestart" class="btn">Reia testul de la zero ↻</button>
+        </div>
+      </div>
+
+      <div id="reviewContainer"></div>
+    </div>
+  </div>
+
+<script>
+(function() {
+  const RAW_DATA = {"i1": [{"q": "1) În limbajul PASCAL, parametrii care apar în antetul unei funcții sau proceduri (de exemplu x, y în procedure Calc(x: real; var y: integer);) se numesc:", "opts": {"a": "parametri actuali", "b": "parametri formali", "c": "variabile globale", "d": "constante predefinite"}, "ans": "b", "exp": "Parametrii specificați în antetul subprogramului sunt parametri formali, iar cei din apel sunt parametri actuali."}, {"q": "2) Partea unei declarații de subprogram PASCAL formată din declarațiile locale opționale și instrucțiunea compusă begin ... end; se numește:", "opts": {"a": "antetul subprogramului", "b": "corpul (blocul) subprogramului", "c": "apelul subprogramului", "d": "lista parametrilor actuali"}, "ans": "b", "exp": "Antetul este prima linie a declarației; declarațiile locale împreună cu begin ... end; alcătuiesc corpul (blocul) subprogramului."}, {"q": "3) Cum poate fi utilizat corect apelul unei funcții function Triplu(n: integer): integer; într-un program PASCAL?", "opts": {"a": "ca instrucțiune de sine stătătoare: Triplu(5);", "b": "într-o expresie, atribuire sau afișare (ex.: x := Triplu(5); sau writeln(Triplu(5));)", "c": "doar în secțiunea const", "d": "doar fără argumente"}, "ans": "b", "exp": "Funcțiile extind noțiunea de expresie în PASCAL, deci apelul lor se folosește acolo unde se așteaptă o valoare."}, {"q": "4) Într-un program PASCAL cu blocuri imbricate, o variabilă declarată într-o procedură P (nivel 1) și neredeclarată într-o procedură Q inclusă în P (nivel 2) este:", "opts": {"a": "inaccesibilă în procedura Q", "b": "locală în P și globală relativ la Q", "c": "vizibilă și în programul principal (nivel 0)", "d": "o constantă simbolică"}, "ans": "b", "exp": "Orice variabilă este locală în blocul în care este declarată și globală relativ la subprogramele incluse în acel bloc (dacă nu e redeclarată local)."}, {"q": "5) Dacă o procedură PASCAL Afiseaza nu are niciun parametru formal, cum se apelează corect în programul principal?", "opts": {"a": "x := Afiseaza;", "b": "Afiseaza;", "c": "procedure Afiseaza;", "d": "var Afiseaza;"}, "ans": "b", "exp": "Lista de parametri este opțională; apelul unei proceduri fără parametri constă doar din numele ei, ca instrucțiune: Afiseaza;."}], "i2": [{"num": 1, "text": "Subprogram precum ord, chr sau sin care returnează o singură valoare de tip simplu, utilizabilă direct în calcule", "ans": "functie", "exp": "Funcțiile calculează și returnează o valoare ce poate fi folosită în expresii."}, {"num": 2, "text": "Subprogram precum read sau write care execută o secvență de prelucrări fără a întoarce o valoare prin numele său", "ans": "procedura", "exp": "Procedurile efectuează acțiuni și se apelează ca instrucțiuni de sine stătătoare."}, {"num": 3, "text": "Parametru formal declarat fără var, căruia i se poate transmite la apel o constantă (ex.: 10) sau o expresie (ex.: a + b)", "ans": "param_valoare", "exp": "Parametrul-valoare primește o copie a valorii unei expresii/constante/variabile și nu modifică exteriorul."}, {"num": 4, "text": "Parametru formal precedat de var prin care procedura poate modifica direct valoarea variabilei transmise la apel", "ans": "param_variabila", "exp": "Parametrul-variabilă (var) primește adresa unei variabile și transmite modificările înapoi programului apelant."}, {"num": 5, "text": "Variabilă declarată în afara subprogramului (într-un bloc cuprinzător) folosită pentru comunicarea datelor fără a trece prin lista de parametri", "ans": "var_globala", "exp": "Variabilele globale permit partajarea datelor între programul principal și subprograme fără a fi trecute ca parametri."}], "i3": [{"label": "a) Pentru  function F(n: integer): integer; begin F := 3*n + 4; end;   valoarea  F(2)  =", "expr": "F(2) = 3*2 + 4", "accept": ["10"], "kind": "num", "display": "10", "exp": "Se înlocuiește n = 2 în 3*n + 4: 3 * 2 + 4 = 6 + 4 = 10."}, {"label": "b) Pentru  function G(a, b: integer): integer; begin G := a*b + b; end;   valoarea  G(4, 3)  =", "expr": "G(4, 3) = 4*3 + 3", "accept": ["15"], "kind": "num", "display": "15", "exp": "a = 4, b = 3 → 4 * 3 + 3 = 12 + 3 = 15."}, {"label": "c) Pentru  procedure P(x: integer); begin x := x - 6; end;  cu a := 15; P(a);  valoarea lui a =", "expr": "P(a) parametru-valoare -> a", "accept": ["15"], "kind": "num", "display": "15", "exp": "x este parametru-valoare (fără var), deci modificarea lui x în P nu schimbă variabila a; a rămâne 15."}, {"label": "d) Pentru  procedure Q(var y: integer); begin y := y * 3; end;  cu b := 5; Q(b);  valoarea lui b =", "expr": "Q(b) parametru var -> b", "accept": ["15"], "kind": "num", "display": "15", "exp": "y este parametru-variabilă (var), deci modificarea y := y * 3 se reflectă direct în b → 5 * 3 = 15."}, {"label": "e) Pentru  const k = 9; function H(x: integer): integer; const k = 2; begin H := x * k; end;  H(7) =", "expr": "H(7) cu constantă locală k = 2", "accept": ["14"], "kind": "num", "display": "14", "exp": "Constanta locală k = 2 din funcția H acoperă constanta globală k = 9 → 7 * 2 = 14."}, {"label": "f) Pentru  function R(n: integer): integer; begin if n<=1 then R:=2 else R:=n+R(n-1); end;  R(3) =", "expr": "R(3) recursiv", "accept": ["7"], "kind": "num", "display": "7", "exp": "R(1) = 2; R(2) = 2 + R(1) = 4; R(3) = 3 + R(2) = 3 + 4 = 7."}], "i4_code": "Program IncalzireAnaliza;\nvar x, y : integer;\n  procedure Transforma(m: integer; var n: integer);\n  var aux : integer;\n    function AdunaUnu(k: integer): integer;\n    begin\n      AdunaUnu := k + 1;\n    end;\n  begin\n    aux := m * 2;\n    n := AdunaUnu(aux);\n  end;\nbegin\n  x := 6; y := 0;\n  Transforma(x, y);\n  writeln(x, ' ', y);\nend.", "i4_q": ["a) Precizați nivelul de imbricare al blocurilor IncalzireAnaliza, Transforma și AdunaUnu, precum și variabilele globale și locale în procedura Transforma:", "b) Precizați tipul parametrilor formali m și n (valoare / variabilă) și stabiliți care dintre apelurile Transforma(x + 2, y) și Transforma(x, 8) este corect (argumentați):", "c) Determinați valorile care vor fi afișate pe ecran în urma execuției programului:"], "i4_model": ["a) Niveluri de imbricare: IncalzireAnaliza (nivel 0), Transforma (nivel 1), AdunaUnu (nivel 2). În Transforma: variabile globale = x, y; variabilă locală = aux (și parametrii formali m, n).", "b) m este parametru-valoare, n este parametru-variabilă (var). Apelul corect este Transforma(x + 2, y), deoarece x + 2 este o expresie permisă la parametrul-valoare m, iar y este o variabilă transmisă la var n. Apelul Transforma(x, 8) este incorect, deoarece constanta 8 nu poate fi transmisă parametrului-variabilă var n.", "c) Pe ecran se va afișa: 6 13  (aux := 6 * 2 = 12; n := AdunaUnu(12) = 13 → y devine 13, iar x rămâne 6)."], "i5_q": ["a) Scrieți o funcție PASCAL AriaPatrat care primește latura unui pătrat (l: real) și returnează aria acestuia (real).", "b) Scrieți o procedură PASCAL DubleazaSiCreste care primește un număr întreg (a: integer, parametru-valoare) și întoarce prin parametri-variabilă (var d, c: integer) dublul numărului (2 * a) și succesorul lui (a + 1).", "c) Scrieți o funcție PASCAL Negativ(x: integer): boolean care returnează true dacă x < 0 și false în caz contrar, apoi scrieți instrucțiunea writeln care afișează rezultatul apelului pentru x = -5."], "i5_model": ["function AriaPatrat(l: real): real;\nbegin\n  AriaPatrat := l * l;\nend;", "procedure DubleazaSiCreste(a: integer; var d, c: integer);\nbegin\n  d := 2 * a;\n  c := a + 1;\nend;", "function Negativ(x: integer): boolean;\nbegin\n  Negativ := (x < 0);\nend;\n\nApel: writeln(Negativ(-5));"], "i6_code": "Program IncalzireSub;\nvar a, b : integer;\n  function PatratPlus(n: 1..50): integer;\n  var rez : integer;\n  begin\n    rez := n * n + 1;\n  end;\n  procedure Modifica(x: integer; var y: integer);\n  begin\n    y := x + 3;\n    Modifica := y;\n  end;\nbegin\n  a := 5;\n  b := PatratPlus(a);\n  Modifica(a, 10);\n  writeln(b);\nend.", "i6_model_errs": ["1. n: 1..50 în antetul funcției PatratPlus — tipul unui parametru formal trebuie să fie un nume de tip (ex.: integer), nu un subdomeniu anonim.", "2. În funcția PatratPlus lipsește atribuirea rezultatului către numele funcției (PatratPlus := rez;).", "3. Modifica := y; în procedura Modifica — o procedură nu poate returna valoare prin atribuire către propriul nume.", "4. Modifica(a, 10); în programul principal — constanta 10 nu poate fi parametru actual pentru parametrul-variabilă var y (trebuie transmisă o variabilă, ex.: b)."], "i6_model_prog": "Program IncalzireSub;\nvar a, b : integer;\n  function PatratPlus(n: integer): integer;\n  var rez : integer;\n  begin\n    rez := n * n + 1;\n    PatratPlus := rez;\n  end;\n  procedure Modifica(x: integer; var y: integer);\n  begin\n    y := x + 3;\n  end;\nbegin\n  a := 5;\n  b := PatratPlus(a);\n  Modifica(a, b);\n  writeln(b);\nend."};
+
+  const NOTION_LABELS = {
+    functie: "funcție (function)",
+    procedura: "procedură (procedure)",
+    param_valoare: "parametru-valoare",
+    param_variabila: "parametru-variabilă (var)",
+    var_globala: "variabilă globală"
+  };
+
+  let data = null;
+  let state = {
+    slide: 0,
+    seconds: 0,
+    timerId: null,
+    answers: null
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function shuffleArray(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function initSession() {
+    const letters = ["a", "b", "c", "d"];
+    const i1Shuffled = RAW_DATA.i1.map(item => {
+      const entries = shuffleArray(letters.map(l => ({ key: l, text: item.opts[l] })));
+      const newOpts = {};
+      let newAns = "a";
+      entries.forEach((e, idx) => {
+        const nl = letters[idx];
+        newOpts[nl] = e.text;
+        if (e.key === item.ans) newAns = nl;
+      });
+      return {
+        q: item.q,
+        opts: newOpts,
+        ans: newAns,
+        ansText: item.opts[item.ans],
+        exp: item.exp
+      };
+    });
+
+    const i2Shuffled = shuffleArray(RAW_DATA.i2).map((item, idx) => ({
+      num: idx + 1,
+      text: item.text,
+      ans: item.ans,
+      exp: item.exp
+    }));
+
+    data = {
+      i1: i1Shuffled,
+      i2: i2Shuffled,
+      i3: RAW_DATA.i3,
+      i4_code: RAW_DATA.i4_code,
+      i4_q: RAW_DATA.i4_q,
+      i4_model: RAW_DATA.i4_model,
+      i5_q: RAW_DATA.i5_q,
+      i5_model: RAW_DATA.i5_model,
+      i6_code: RAW_DATA.i6_code,
+      i6_model_errs: RAW_DATA.i6_model_errs,
+      i6_model_prog: RAW_DATA.i6_model_prog
+    };
+
+    state.slide = 0;
+    state.seconds = 0;
+    state.answers = {
+      i1: {},
+      i2: {},
+      i3: {},
+      i4: ["", "", ""],
+      i5: ["", "", ""],
+      i6_errs: ["", "", "", ""],
+      i6_prog: ""
+    };
+
+    if (state.timerId) clearInterval(state.timerId);
+    updateTimer();
+    state.timerId = setInterval(() => {
+      state.seconds++;
+      updateTimer();
+    }, 1000);
+  }
+
+  function updateTimer() {
+    const m = Math.floor(state.seconds / 60);
+    const s = state.seconds % 60;
+    $("tbTimer").textContent = `Timp: ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function renderNavStrip() {
+    const strip = $("navStrip");
+    let html = "";
+    const labels = ["1. Grilă", "2. Asociere", "3. Evaluare", "4. Analiză", "5. Elaborare", "6. Depanare"];
+    labels.forEach((lbl, i) => {
+      const cls = i === state.slide ? "nav-btn active" : "nav-btn";
+      html += `<button class="${cls}" data-idx="${i}">${lbl}</button>`;
+    });
+    strip.innerHTML = html;
+    strip.querySelectorAll("button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        saveSlideAnswers();
+        state.slide = Number(btn.getAttribute("data-idx"));
+        renderSlide();
+      });
+    });
+  }
+
+  function renderSlide() {
+    const idx = state.slide;
+    $("tbStep").textContent = `Item ${idx + 1} / 6`;
+    renderNavStrip();
+
+    $("btnPrev").style.visibility = idx === 0 ? "hidden" : "visible";
+    const btnNext = $("btnNext");
+    if (idx === 5) {
+      btnNext.textContent = "Verifică răspunsurile și vezi baremul ✓";
+      btnNext.classList.add("btn-success");
+    } else {
+      btnNext.textContent = "Itemul următor →";
+      btnNext.classList.remove("btn-success");
+    }
+
+    let html = "";
+
+    if (idx === 0) {
+      html += '<div class="domain-tag">I. Domeniul Cunoaștere și înțelegere • 5 puncte</div>';
+      html += '<h2>Itemul 1 — Alegere multiplă</h2>';
+      html += '<p class="subtitle">Citiți enunțurile și selectați varianta corectă de răspuns (5 × 1 p. = 5 p.).</p>';
+      data.i1.forEach((item, qIdx) => {
+        html += `<div class="mcq-item"><div class="mcq-q">${escapeHtml(item.q)}</div><div class="mcq-opts">`;
+        ["a", "b", "c", "d"].forEach(l => {
+          const checked = state.answers.i1[qIdx] === l ? "checked" : "";
+          html += `<label class="mcq-opt">
+            <input type="radio" name="i1_q${qIdx}" value="${l}" ${checked} />
+            <span><strong>${l})</strong> ${escapeHtml(item.opts[l])}</span>
+          </label>`;
+        });
+        html += '</div></div>';
+      });
+    } else if (idx === 1) {
+      html += '<div class="domain-tag">I. Domeniul Cunoaștere și înțelegere • 5 puncte</div>';
+      html += '<h2>Itemul 2 — Asocierea noțiunilor despre subprograme</h2>';
+      html += '<p class="subtitle">Asociați fiecărei descrieri noțiunea corespunzătoare din limbajul PASCAL (5 × 1 p. = 5 p.).</p>';
+      data.i2.forEach((sItem, sIdx) => {
+        const cur = state.answers.i2[sIdx] || "";
+        html += `<div class="sit-row">
+          <div><strong>${sItem.num})</strong> ${escapeHtml(sItem.text)}</div>
+          <select id="i2_s${sIdx}">
+            <option value="">— Alege noțiunea —</option>
+            <option value="functie" ${cur==="functie"?"selected":""}>funcție (function)</option>
+            <option value="procedura" ${cur==="procedura"?"selected":""}>procedură (procedure)</option>
+            <option value="param_valoare" ${cur==="param_valoare"?"selected":""}>parametru-valoare</option>
+            <option value="param_variabila" ${cur==="param_variabila"?"selected":""}>parametru-variabilă (var)</option>
+            <option value="var_globala" ${cur==="var_globala"?"selected":""}>variabilă globală</option>
+          </select>
+        </div>`;
+      });
+    } else if (idx === 2) {
+      html += '<div class="domain-tag">II. Domeniul Aplicare și operare • 6 puncte</div>';
+      html += '<h2>Itemul 3 — Evaluarea apelurilor de funcții și proceduri</h2>';
+      html += '<p class="subtitle">Determinați / calculați valoarea obținută în fiecare dintre secvențele PASCAL de mai jos (6 × 1 p. = 6 p.). Scrieți doar rezultatul final (numărul).</p>';
+      data.i3.forEach((eItem, eIdx) => {
+        const cur = state.answers.i3[eIdx] || "";
+        html += `<div class="expr-row">
+          <div class="expr-lbl">${escapeHtml(eItem.label)}</div>
+          <input type="text" id="i3_e${eIdx}" value="${escapeHtml(cur)}" placeholder="Rezultat..." autocomplete="off" />
+        </div>`;
+      });
+    } else if (idx === 3) {
+      html += '<div class="domain-tag">II. Domeniul Aplicare și operare • 6 puncte</div>';
+      html += '<h2>Itemul 4 — Analiza structurii de bloc, parametrilor și execuției</h2>';
+      html += '<p class="subtitle">Analizați programul PASCAL de mai jos și răspundeți la cele 3 cerințe (3 × 2 p. = 6 p.).</p>';
+      html += `<div class="code-box">${escapeHtml(data.i4_code)}</div>`;
+      data.i4_q.forEach((qTxt, qIdx) => {
+        html += `<div class="subq-block">
+          <label for="i4_q${qIdx}">${escapeHtml(qTxt)}</label>
+          <textarea id="i4_q${qIdx}" rows="2" placeholder="Scrie răspunsul aici...">${escapeHtml(state.answers.i4[qIdx] || "")}</textarea>
+        </div>`;
+      });
+    } else if (idx === 4) {
+      html += '<div class="domain-tag">II. Domeniul Aplicare și operare • 6 puncte</div>';
+      html += '<h2>Itemul 5 — Elaborarea subprogramelor PASCAL</h2>';
+      html += '<p class="subtitle">Elaborați în limbajul PASCAL subprogramele și apelurile solicitate mai jos (3 × 2 p. = 6 p.).</p>';
+      data.i5_q.forEach((qTxt, qIdx) => {
+        html += `<div class="subq-block">
+          <label for="i5_q${qIdx}">${escapeHtml(qTxt)}</label>
+          <textarea id="i5_q${qIdx}" class="code-input" rows="3" placeholder="Scrie codul PASCAL aici...">${escapeHtml(state.answers.i5[qIdx] || "")}</textarea>
+        </div>`;
+      });
+    } else if (idx === 5) {
+      html += '<div class="domain-tag">III. Domeniul Integrare și transfer • 8 puncte</div>';
+      html += '<h2>Itemul 6 — Depistarea și corectarea erorilor</h2>';
+      html += '<p class="subtitle">Programul PASCAL de mai jos conține <strong>4 erori</strong> (sintactice sau semantice). Identificați cele 4 erori și explicați cauza fiecăreia (4 p.), apoi rescrieți programul corectat (4 p.).</p>';
+      html += `<div class="code-box">${escapeHtml(data.i6_code)}</div>`;
+
+      html += '<label style="display:block; font-weight:600; margin-bottom:8px;">a) Cele 4 erori identificate și cauza apariției lor (4 p.):</label>';
+      html += '<div class="err-grid">';
+      for (let k = 0; k < 4; k++) {
+        html += `<div class="err-row">
+          <div class="err-num">${k + 1}</div>
+          <input type="text" id="i6_err${k}" value="${escapeHtml(state.answers.i6_errs[k] || "")}" placeholder="Eroarea ${k + 1} și explicația scurtă..." autocomplete="off" />
+        </div>`;
+      }
+      html += '</div>';
+
+      html += `<div class="subq-block">
+        <label for="i6_prog">b) Programul PASCAL rescris corect (4 p.):</label>
+        <textarea id="i6_prog" class="code-input" rows="10" placeholder="Rescrie aici programul complet și corectat...">${escapeHtml(state.answers.i6_prog || "")}</textarea>
+      </div>`;
+    }
+
+    $("slideContainer").innerHTML = html;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function saveSlideAnswers() {
+    const idx = state.slide;
+    if (idx === 0) {
+      data.i1.forEach((_, qIdx) => {
+        const ch = document.querySelector(`input[name="i1_q${qIdx}"]:checked`);
+        state.answers.i1[qIdx] = ch ? ch.value : "";
+      });
+    } else if (idx === 1) {
+      data.i2.forEach((_, sIdx) => {
+        const el = $(`i2_s${sIdx}`);
+        state.answers.i2[sIdx] = el ? el.value : "";
+      });
+    } else if (idx === 2) {
+      data.i3.forEach((_, eIdx) => {
+        const el = $(`i3_e${eIdx}`);
+        state.answers.i3[eIdx] = el ? el.value.trim() : "";
+      });
+    } else if (idx === 3) {
+      for (let i = 0; i < 3; i++) {
+        const el = $(`i4_q${i}`);
+        state.answers.i4[i] = el ? el.value.trim() : "";
+      }
+    } else if (idx === 4) {
+      for (let i = 0; i < 3; i++) {
+        const el = $(`i5_q${i}`);
+        state.answers.i5[i] = el ? el.value.trim() : "";
+      }
+    } else if (idx === 5) {
+      for (let k = 0; k < 4; k++) {
+        const el = $(`i6_err${k}`);
+        state.answers.i6_errs[k] = el ? el.value.trim() : "";
+      }
+      const pEl = $("i6_prog");
+      state.answers.i6_prog = pEl ? pEl.value.trim() : "";
+    }
+  }
+
+  function checkExpr(raw, itemObj) {
+    const cleaned = String(raw || "").trim();
+    if (!cleaned) return false;
+    if (itemObj.kind === "bool") return itemObj.accept.includes(cleaned.toLowerCase());
+    if (itemObj.kind === "num") return itemObj.accept.includes(cleaned.replace(/\s+/g, ""));
+    return itemObj.accept.includes(cleaned);
+  }
+
+  function showResults() {
+    saveSlideAnswers();
+
+    let s1 = 0, s2 = 0, s3 = 0;
+    let html = "";
+
+    // Item 1 review
+    html += "<h3>Itemul 1 — Alegere multiplă (5 puncte)</h3>";
+    data.i1.forEach((q, idx) => {
+      const userVal = state.answers.i1[idx] || "";
+      const ok = userVal === q.ans;
+      if (ok) s1++;
+      const userTxt = userVal ? `${userVal}) ${q.opts[userVal]}` : "(fără răspuns)";
+      html += `<div class="review-item ${ok ? "ok" : "bad"}">
+        <div><strong>${escapeHtml(q.q)}</strong></div>
+        <div>Răspunsul tău: <strong>${escapeHtml(userTxt)}</strong> ${ok ? "✓ Corect (+1p)" : `✗ Corect: <strong>${q.ans}) ${escapeHtml(q.ansText)}</strong>`}</div>
+        <div class="rev-exp">${escapeHtml(q.exp)}</div>
+      </div>`;
+    });
+
+    // Item 2 review
+    html += "<h3>Itemul 2 — Asocierea noțiunilor despre subprograme (5 puncte)</h3>";
+    data.i2.forEach((s, idx) => {
+      const userVal = state.answers.i2[idx] || "";
+      const ok = userVal === s.ans;
+      if (ok) s2++;
+      const userLbl = NOTION_LABELS[userVal] || "(fără răspuns)";
+      const corLbl = NOTION_LABELS[s.ans];
+      html += `<div class="review-item ${ok ? "ok" : "bad"}">
+        <div><strong>${s.num}) ${escapeHtml(s.text)}</strong></div>
+        <div>Răspunsul tău: <strong>${escapeHtml(userLbl)}</strong> ${ok ? "✓ Corect (+1p)" : `✗ Corect: <strong>${escapeHtml(corLbl)}</strong>`}</div>
+        <div class="rev-exp">${escapeHtml(s.exp)}</div>
+      </div>`;
+    });
+
+    // Item 3 review
+    html += "<h3>Itemul 3 — Evaluarea apelurilor de funcții și proceduri (6 puncte)</h3>";
+    data.i3.forEach((e, idx) => {
+      const userVal = state.answers.i3[idx] || "";
+      const ok = checkExpr(userVal, e);
+      if (ok) s3++;
+      html += `<div class="review-item ${ok ? "ok" : "bad"}">
+        <div><code>${escapeHtml(e.label)}</code></div>
+        <div>Răspunsul tău: <strong>${escapeHtml(userVal || "(fără răspuns)")}</strong> ${ok ? "✓ Corect (+1p)" : `✗ Corect: <strong>${escapeHtml(e.display)}</strong>`}</div>
+        <div class="rev-exp">${escapeHtml(e.exp)}</div>
+      </div>`;
+    });
+
+    // Item 4 self-check
+    html += "<h3>Itemul 4 — Analiza structurii de bloc, parametrilor și execuției (6 puncte — autoverificare)</h3>";
+    data.i4_q.forEach((qTxt, idx) => {
+      html += `<div class="review-item open">
+        <div><strong>${escapeHtml(qTxt)}</strong></div>
+        <div class="compare-grid">
+          <div class="compare-box"><strong>Răspunsul tău:</strong>\n${escapeHtml(state.answers.i4[idx] || "(necompletat)")}</div>
+          <div class="compare-box model"><strong>Model de răspuns (2p):</strong>\n${escapeHtml(data.i4_model[idx])}</div>
+        </div>
+      </div>`;
+    });
+
+    // Item 5 self-check
+    html += "<h3>Itemul 5 — Elaborarea subprogramelor PASCAL (6 puncte — autoverificare)</h3>";
+    data.i5_q.forEach((qTxt, idx) => {
+      html += `<div class="review-item open">
+        <div><strong>${escapeHtml(qTxt)}</strong></div>
+        <div class="compare-grid">
+          <div class="compare-box mono"><strong>Răspunsul tău:</strong>\n${escapeHtml(state.answers.i5[idx] || "(necompletat)")}</div>
+          <div class="compare-box model mono"><strong>Model de răspuns (2p):</strong>\n${escapeHtml(data.i5_model[idx])}</div>
+        </div>
+      </div>`;
+    });
+
+    // Item 6 self-check
+    html += "<h3>Itemul 6 — Depistarea și corectarea erorilor (8 puncte — autoverificare)</h3>";
+    const userErrs = state.answers.i6_errs.map((t, k) => `${k + 1}. ${t || "(necompletat)"}`).join("\n");
+    html += `<div class="review-item open">
+      <div><strong>a) Cele 4 erori identificate și cauza lor (4 p.):</strong></div>
+      <div class="compare-grid">
+        <div class="compare-box"><strong>Răspunsul tău:</strong>\n${escapeHtml(userErrs)}</div>
+        <div class="compare-box model"><strong>Model din barem:</strong>\n${escapeHtml(data.i6_model_errs.join("\n"))}</div>
+      </div>
+    </div>`;
+    html += `<div class="review-item open">
+      <div><strong>b) Programul PASCAL rescris corect (4 p.):</strong></div>
+      <div class="compare-grid">
+        <div class="compare-box mono"><strong>Răspunsul tău:</strong>\n${escapeHtml(state.answers.i6_prog || "(necompletat)")}</div>
+        <div class="compare-box model mono"><strong>Exemplu corectat acceptat:</strong>\n${escapeHtml(data.i6_model_prog)}</div>
+      </div>
+    </div>`;
+
+    const autoTotal = s1 + s2 + s3;
+    $("resAutoBig").textContent = `${autoTotal} / 16 puncte`;
+    $("resBreakdown").innerHTML = `I1 (Grilă): <strong>${s1}/5p</strong> • I2 (Asociere): <strong>${s2}/5p</strong> • I3 (Evaluare): <strong>${s3}/6p</strong><br/>La evaluarea reală se adaugă punctajul de la I4–I6 (max 20p) → total 36p.`;
+    $("reviewContainer").innerHTML = html;
+
+    $("topWrap").classList.add("hidden");
+    $("screenExam").classList.add("hidden");
+    $("screenResults").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  $("btnStartWarmup").addEventListener("click", () => {
+    initSession();
+    $("screenIntro").classList.add("hidden");
+    $("topWrap").classList.remove("hidden");
+    $("screenExam").classList.remove("hidden");
+    renderSlide();
+  });
+
+  $("btnPrev").addEventListener("click", () => {
+    if (state.slide > 0) {
+      saveSlideAnswers();
+      state.slide--;
+      renderSlide();
+    }
+  });
+
+  $("btnNext").addEventListener("click", () => {
+    if (state.slide < 5) {
+      saveSlideAnswers();
+      state.slide++;
+      renderSlide();
+    } else {
+      showResults();
+    }
+  });
+
+  $("btnBackToEdit").addEventListener("click", () => {
+    $("screenResults").classList.add("hidden");
+    $("topWrap").classList.remove("hidden");
+    $("screenExam").classList.remove("hidden");
+    renderSlide();
+  });
+
+  $("btnRestart").addEventListener("click", () => {
+    initSession();
+    $("screenResults").classList.add("hidden");
+    $("topWrap").classList.remove("hidden");
+    $("screenExam").classList.remove("hidden");
+    renderSlide();
+  });
+})();
+</script>
+</body>
+</html>
