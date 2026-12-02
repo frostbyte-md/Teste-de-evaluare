@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Platformă de Evaluare — Informatică | IP LT „Mihai Eminescu” Cimișlia</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-hover: #142842;
+      --accent: #2563eb;
+      --green: #15803d;
+      --green-hover: #166534;
+      --green-soft: #f0fdf4;
+      --green-border: #bbf7d0;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, #1e3a5f 0%, #152b47 65%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 32px 20px 36px;
+      text-align: center;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.14);
+    }
+
+    .hero-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .school-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #e2e8f0;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .hero p {
+      margin: 0 auto;
+      max-width: 680px;
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+
+    /* Main Content */
+    .container {
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 26px 18px 48px;
+      flex: 1;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 20px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(30, 58, 95, 0.25);
+    }
+
+    /* Legend strip */
+    .legend-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-green { background: var(--green); }
+    .dot-blue { background: var(--primary); }
+
+    /* Cards Grid */
+    .grades-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .grades-grid.single-view {
+      grid-template-columns: minmax(300px, 520px);
+      justify-content: center;
+    }
+
+    .grade-card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .grade-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.10);
+    }
+
+    .grade-card.hidden {
+      display: none;
+    }
+
+    .card-top {
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 18px 22px 16px;
+    }
+
+    .grade-tag {
+      display: inline-block;
+      background: #e0ecff;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 12.5px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .card-top h2 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      color: var(--primary);
+    }
+
+    .unit-title {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--muted);
+      min-height: 42px;
+    }
+
+    .card-body {
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    /* Action Boxes inside Card */
+    .action-box {
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .action-warmup {
+      background: var(--green-soft);
+      border: 1.5px solid var(--green-border);
+    }
+
+    .action-warmup:hover {
+      border-color: var(--green);
+      background: #dcfce7;
+    }
+
+    .action-exam {
+      background: var(--blue-soft);
+      border: 1.5px solid var(--blue-border);
+    }
+
+    .action-exam:hover {
+      border-color: var(--primary);
+      background: #dbeafe;
+    }
+
+    .action-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-title {
+      font-weight: 700;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .action-warmup .action-title { color: #14532d; }
+    .action-exam .action-title { color: #1e3a5f; }
+
+    .mini-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge-free {
+      background: #bbf7d0;
+      color: #14532d;
+    }
+
+    .badge-official {
+      background: #bfdbfe;
+      color: #1e3a5f;
+    }
+
+    .action-desc {
+      margin: 0;
+      font-size: 13px;
+      color: #334155;
+      line-height: 1.4;
+    }
+
+    .action-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 14px;
+      color: #ffffff;
+      margin-top: 2px;
+      transition: background 0.15s ease;
+    }
+
+    .action-warmup .action-cta { background: var(--green); }
+    .action-warmup:hover .action-cta { background: var(--green-hover); }
+
+    .action-exam .action-cta { background: var(--primary); }
+    .action-exam:hover .action-cta { background: var(--primary-hover); }
+
+    /* Info Strip at bottom */
+    .checklist-card {
+      margin-top: 28px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px 22px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .checklist-card h3 {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      color: var(--primary);
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      font-size: 13.5px;
+      color: #334155;
+    }
+
+    .check-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .check-item strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 13px;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+
+    @media (max-width: 960px) {
+      .grades-grid { grid-template-columns: 1fr 1fr; }
+      .checklist-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 660px) {
+      .hero h1 { font-size: 22px; }
+      .grades-grid { grid-template-columns: 1fr; }
+      .unit-title { min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="school-pill">IP LT „Mihai Eminescu”, or. Cimișlia • Informatică (PASCAL)</div>
+      <h1>Portal de Evaluare și Antrenament</h1>
+      <p>Selectează clasa ta de mai jos. Pentru pregătire folosește <strong>Testul de încălzire</strong>, iar în timpul orei de evaluare accesează <strong>Evaluarea sumativă</strong>.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Quick Class Filter -->
+    <div class="filter-bar" role="tablist" aria-label="Filtrare după clasă">
+      <button class="filter-btn active" data-filter="all">Toate clasele</button>
+      <button class="filter-btn" data-filter="10">Clasa a 10-a</button>
+      <button class="filter-btn" data-filter="11">Clasa a 11-a</button>
+      <button class="filter-btn" data-filter="12">Clasa a 12-a</button>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend-bar">
+      <span class="legend-item"><span class="dot dot-green"></span><strong>Încălzire:</strong> acces liber, fără parolă, autoverificare cu barem</span>
+      <span class="legend-item"><span class="dot dot-blue"></span><strong>Evaluare sumativă:</strong> PIN individual, parolă, 45 min, 1 singură intrare</span>
+    </div>
+
+    <!-- Grade Cards -->
+    <section class="grades-grid" id="gradesGrid">
+
+      <!-- CLASA A 10-A -->
+      <article class="grade-card" data-grade="10">
+        <div class="card-top">
+          <span class="grade-tag">Clasele 10-a A și 10-a B</span>
+          <h2>Clasa a X-a</h2>
+          <p class="unit-title"><strong>Unitatea 3:</strong> Conceptul de dată. Tipuri de date simple în limbajul PASCAL</p>
+        </div>
+        <div class="card-body">
+          <a class="action-box action-warmup" href="incalzire_informatica_u3_10.html">
+            <div class="action-head">
+              <span class="action-title">Test de încălzire</span>
+              <span class="mini-badge badge-free">Acces liber</span>
+            </div>
+            <p class="action-desc">Exersare fără parolă și fără restricții. Include punctaj automat și modele de rezolvare.</p>
+            <span class="action-cta">Deschide antrenamentul →</span>
+          </a>
+
+          <a class="action-box action-exam" href="informatica_u3_10AB.html">
+            <div class="action-head">
+              <span class="action-title">Evaluare sumativă</span>
+              <span class="mini-badge badge-official">45 min • 36p</span>
+            </div>
+            <p class="action-desc">Test oficial cu PIN individual și parolă. Combinație unică de itemi și ecran complet.</p>
+            <span class="action-cta">Intră la evaluare →</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- CLASA A 11-A -->
+      <article class="grade-card" data-grade="11">
+        <div class="card-top">
+          <span class="grade-tag">Clasele 11-a A și 11-a B</span>
+          <h2>Clasa a XI-a</h2>
+          <p class="unit-title"><strong>Unitatea 1:</strong> Tipuri de date structurate în limbajul PASCAL</p>
+        </div>
+        <div class="card-body">
+          <a class="action-box action-warmup" href="incalzire_informatica_u1_11.html">
+            <div class="action-head">
+              <span class="action-title">Test de încălzire</span>
+              <span class="mini-badge badge-free">Acces liber</span>
+            </div>
+            <p class="action-desc">Exersare fără parolă și fără restricții. Include punctaj automat și modele de rezolvare.</p>
+            <span class="action-cta">Deschide antrenamentul →</span>
+          </a>
+
+          <a class="action-box action-exam" href="informatica_u1_11AB.html">
+            <div class="action-head">
+              <span class="action-title">Evaluare sumativă</span>
+              <span class="mini-badge badge-official">45 min • 36p</span>
+            </div>
+            <p class="action-desc">Test oficial cu PIN individual și parolă. Combinație unică de itemi și ecran complet.</p>
+            <span class="action-cta">Intră la evaluare →</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- CLASA A 12-A -->
+      <article class="grade-card" data-grade="12">
+        <div class="card-top">
+          <span class="grade-tag">Clasele 12-a A și 12-a B</span>
+          <h2>Clasa a XII-a</h2>
+          <p class="unit-title"><strong>Unitatea 1:</strong> Subprograme (Funcții și proceduri în limbajul PASCAL)</p>
+        </div>
+        <div class="card-body">
+          <a class="action-box action-warmup" href="incalzire_informatica_u1_12.html">
+            <div class="action-head">
+              <span class="action-title">Test de încălzire</span>
+              <span class="mini-badge badge-free">Acces liber</span>
+            </div>
+            <p class="action-desc">Exersare fără parolă și fără restricții. Include punctaj automat și modele de rezolvare.</p>
+            <span class="action-cta">Deschide antrenamentul →</span>
+          </a>
+
+          <a class="action-box action-exam" href="informatica_u1_12AB.html">
+            <div class="action-head">
+              <span class="action-title">Evaluare sumativă</span>
+              <span class="mini-badge badge-official">45 min • 36p</span>
+            </div>
+            <p class="action-desc">Test oficial cu PIN individual și parolă. Combinație unică de itemi și ecran complet.</p>
+            <span class="action-cta">Intră la evaluare →</span>
+          </a>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Checklist for exam day -->
+    <section class="checklist-card">
+      <h3>Înainte de a începe evaluarea sumativă:</h3>
+      <div class="checklist-grid">
+        <div class="check-item">
+          <strong>1. Pregătește fișa de pe bancă</strong>
+          Verifică codul tău PIN de 4 cifre și parola testului comunicată de profesor.
+        </div>
+        <div class="check-item">
+          <strong>2. Nu părăsi fereastra testului</strong>
+          Prima ieșire din ecran complet afișează avertisment (5 sec.); a doua ieșire anulează automat lucrarea.
+        </div>
+        <div class="check-item">
+          <strong>3. Verifică înainte de „Următorul”</strong>
+          Navigarea la evaluarea sumativă este într-un singur sens — nu te poți întoarce la itemii anteriori.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Profesor: Sergentu Adrian • IP LT „Mihai Eminescu”, or. Cimișlia
+  </footer>
+
+<script>
+(function() {
+  const buttons = document.querySelectorAll(".filter-btn");
+  const cards = document.querySelectorAll(".grade-card");
+  const grid = document.getElementById("gradesGrid");
+
+  function applyFilter(grade) {
+    buttons.forEach(b => {
+      b.classList.toggle("active", b.getAttribute("data-filter") === grade);
+    });
+    cards.forEach(card => {
+      const match = (grade === "all") || (card.getAttribute("data-grade") === grade);
+      card.classList.toggle("hidden", !match);
+    });
+    grid.classList.toggle("single-view", grade !== "all");
+  }
+
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const f = btn.getAttribute("data-filter");
+      applyFilter(f);
+    });
+  });
+
+  // Support optional URL parameter like ?clasa=10, ?clasa=11, ?clasa=12
+  const params = new URLSearchParams(window.location.search);
+  const clsParam = params.get("clasa");
+  if (["10", "11", "12"].includes(clsParam)) {
+    applyFilter(clsParam);
+  }
+})();
+</script>
+</body>
+</html>
